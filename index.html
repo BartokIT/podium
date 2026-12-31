@@ -2821,6 +2821,84 @@ function riserRect(list){
   const cv = standsOn ? (v0+v1)/2 : (v1 + .04 - d/2);
   return {cx:cu*c - cv*s, cy:cu*s + cv*c, w, d, ang, cols, rows, mods:cols*rows};
 }
+function riserCorners(R){
+  const c = Math.cos(rad(R.ang)), s = Math.sin(rad(R.ang)), hw = R.w/2, hd = R.d/2;
+  return [[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(([u,v])=>[R.cx+u*c-v*s, R.cy+u*s+v*c]);
+}
+/* Minimum translation vector to separate convex quad Q from P so they sit flush with zero overlap. */
+function satMTV(P, Q){
+  let minO = Infinity, bestAx = null;
+  for(const poly of [P, Q]){
+    for(let i=0;i<2;i++){
+      const p1=poly[i], p2=poly[i+1], dx=p2[0]-p1[0], dy=p2[1]-p1[1], len=Math.hypot(dx,dy);
+      if(len<1e-9) continue;
+      const ax=[-dy/len, dx/len];
+      let a0=Infinity, a1=-Infinity, b0=Infinity, b1=-Infinity;
+      for(const p of P){ const d=p[0]*ax[0]+p[1]*ax[1]; if(d<a0) a0=d; if(d>a1) a1=d; }
+      for(const p of Q){ const d=p[0]*ax[0]+p[1]*ax[1]; if(d<b0) b0=d; if(d>b1) b1=d; }
+      const o = Math.min(a1,b1) - Math.max(a0,b0);
+      if(o <= 1e-4) return null;
+      if(o < minO){
+        minO = o;
+        const dir = ((b0+b1)/2 < (a0+a1)/2) ? -1 : 1;
+        bestAx = [ax[0]*dir, ax[1]*dir];
+      }
+    }
+  }
+  return bestAx ? {x:bestAx[0]*minO, y:bestAx[1]*minO, d:minO} : null;
+}
+function riserOverlapDepth(){
+  const polys = riserGroups().map(rg=>riserCorners(riserRect(rg.ms)));
+  let maxD = 0;
+  for(let i=0;i<polys.length;i++){
+    for(let j=i+1;j<polys.length;j++){
+      const mtv = satMTV(polys[i], polys[j]);
+      if(mtv && mtv.d > maxD) maxD = mtv.d;
+    }
+  }
+  return maxD;
+}
+function tryArcMove(a, fn){
+  const prev = {x:a.x, y:a.y, ang:a.ang, len:a.len, r:a.r, a0:a.a0, a1:a.a1, off:a.off};
+  const ov0 = riserOverlapDepth();
+  fn(); layoutArc(a);
+  const ov1 = riserOverlapDepth();
+  if(ov1 <= .005 || ov1 <= ov0 + .001) return true;
+  const next = {x:a.x, y:a.y, ang:a.ang, len:a.len, r:a.r, a0:a.a0, a1:a.a1, off:a.off};
+  const applyT = t=>{
+    for(const k of ["x","y","ang","len","r","a0","a1","off"]){
+      if(typeof prev[k]==="number" && typeof next[k]==="number") a[k] = r2(prev[k] + (next[k]-prev[k])*t);
+    }
+    layoutArc(a);
+  };
+  let lo = 0, hi = 1;
+  for(let i=0;i<7;i++){
+    const mid = (lo+hi)/2;
+    applyT(mid);
+    const ov = riserOverlapDepth();
+    if(ov <= .005 || ov <= ov0 + .001) lo = mid; else hi = mid;
+  }
+  applyT(lo);
+  return lo > 1e-3;
+}
+function tryMusMove(ms, fn){
+  const prev = ms.map(m=>({m, x:m.x, y:m.y}));
+  const ov0 = riserOverlapDepth();
+  fn();
+  const ov1 = riserOverlapDepth();
+  if(ov1 <= .005 || ov1 <= ov0 + .001) return true;
+  const next = ms.map(m=>({x:m.x, y:m.y}));
+  const applyT = t=>{ prev.forEach((p,i)=>{ p.m.x=r2(p.x+(next[i].x-p.x)*t); p.m.y=r2(p.y+(next[i].y-p.y)*t); }); };
+  let lo = 0, hi = 1;
+  for(let i=0;i<7;i++){
+    const mid = (lo+hi)/2;
+    applyT(mid);
+    const ov = riserOverlapDepth();
+    if(ov <= .005 || ov <= ov0 + .001) lo = mid; else hi = mid;
+  }
+  applyT(lo);
+  return lo > 1e-3;
+}
 function shapeSVG(m, stand){
   const I = inst(m.key), col = FAM[I.f].c, w=I.w, d=I.d, hw=w/2, hd=d/2, kind = I.s||"seat";
   let s = `<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" fill="transparent" stroke="none"/>`;
@@ -2942,7 +3020,7 @@ function musiciansSVG(forExport){
     let modLines = "";
     for(let i=1;i<R.cols;i++){ const x=(-R.w/2 + i*R.w/R.cols).toFixed(3); modLines += `<line x1="${x}" y1="${(-R.d/2).toFixed(3)}" x2="${x}" y2="${(R.d/2).toFixed(3)}" style="${st.seam}" stroke-width="1.4" stroke-dasharray="5 4"/>`; }
     for(let j=1;j<R.rows;j++){ const y=(-R.d/2 + j*R.d/R.rows).toFixed(3); modLines += `<line x1="${(-R.w/2).toFixed(3)}" y1="${y}" x2="${(R.w/2).toFixed(3)}" y2="${y}" style="${st.seam}" stroke-width="1.4" stroke-dasharray="5 4"/>`; }
-    risers.push(`<g transform="translate(${R.cx.toFixed(3)} ${R.cy.toFixed(3)}) rotate(${R.ang.toFixed(1)})"${dim?' opacity=".22"':""}><rect x="${(-R.w/2).toFixed(3)}" y="${(-R.d/2).toFixed(3)}" width="${R.w.toFixed(3)}" height="${R.d.toFixed(3)}" rx=".1" class="riser" style="${st.rect}"/>${modLines}</g>`);
+    risers.push(`<g transform="translate(${R.cx.toFixed(3)} ${R.cy.toFixed(3)}) rotate(${R.ang.toFixed(1)})"${dim?' opacity=".22"':""}><rect x="${(-R.w/2).toFixed(3)}" y="${(-R.d/2).toFixed(3)}" width="${R.w.toFixed(3)}" height="${R.d.toFixed(3)}" rx=".02" class="riser" style="${st.rect}"/>${modLines}</g>`);
     tops.push(`<text x="${tx.toFixed(3)}" y="${ty.toFixed(3)}" text-anchor="middle" dominant-baseline="central" font-size=".16" stroke-width=".045" class="riser-t"${dim?' opacity=".3"':""} pointer-events="none">+${esc(rg.h)}</text>`);
   }
   for(const m of state.musicians){
@@ -3186,7 +3264,8 @@ cv.addEventListener("pointermove",e=>{
     if(!d.moved){ d.moved=true; d.orig.forEach((_,id)=>{ const m=map.get(id); if(m) detach(m); }); }
     let dx=p.x-d.x0, dy=p.y-d.y0;
     if(ui.snapGrid){ const g=d.orig.get(d.grab); if(g){ dx = Math.round((g.x+dx)*10)/10 - g.x; dy = Math.round((g.y+dy)*10)/10 - g.y; } }
-    d.orig.forEach((o,id)=>{ const m=map.get(id); if(m){ m.x=r2(o.x+dx); m.y=r2(o.y+dy); } });
+    const ms = [...d.orig.keys()].map(id=>map.get(id)).filter(Boolean);
+    tryMusMove(ms, ()=>{ d.orig.forEach((o,id)=>{ const m=map.get(id); if(m){ m.x=r2(o.x+dx); m.y=r2(o.y+dy); } }); });
     const gm = map.get(d.grab);
     ui.dropArc = (ui.snapArcs && !e.altKey && gm) ? (nearestArc(gm.x,gm.y)||{}).id||null : null;
     requestRender(); return;
@@ -3200,38 +3279,43 @@ cv.addEventListener("pointermove",e=>{
   if(d.type==="arc"){
     d.moved=true;
     const a = arcById(d.id), c = arcCenter(a);
-    if(a.shape==="line"){ lineDrag(a,d,p,e); layoutArc(a); requestRender(); renderArcsLive(a); return; }
-    if(d.h==="r"){ a.r = r2(clamp(Math.hypot(p.x-c.x,p.y-c.y),.6,40)); }
-    else if(d.h==="rot"){
-      const o=d.orig, oc={x:state.podium.x, y:state.podium.y+(o.off||0)};
-      const an0=deg(Math.atan2(d.x0-oc.x, oc.y-d.y0)), an=deg(Math.atan2(p.x-oc.x, oc.y-p.y));
-      const span=o.a1-o.a0; let mid=(o.a0+o.a1)/2 + normA(an-an0);
-      if(e.shiftKey) mid=Math.round(mid/5)*5;
-      mid=clamp(mid,-180+span/2,180-span/2); a.a0=r2(mid-span/2); a.a1=r2(mid+span/2);
-    }
-    else if(d.h==="off"){
-      Object.assign(a,{r:d.orig.r,a0:d.orig.a0,a1:d.orig.a1,off:d.orig.off||0});
-      let off=(d.orig.off||0)+(p.y-d.y0); if(ui.snapGrid) off=Math.round(off*10)/10;
-      setFlatten(a,off);
-    }
-    else {
-      const an = deg(Math.atan2(p.x-c.x, c.y-p.y)), mid=(d.orig.a0+d.orig.a1)/2;
-      if(d.h==="a0"){ a.a0 = r2(clamp(an,-179,a.a1-4)); if(e.shiftKey) a.a1 = r2(clamp(2*mid-a.a0,a.a0+4,179)); }
-      else { a.a1 = r2(clamp(an,a.a0+4,179)); if(e.shiftKey) a.a0 = r2(clamp(2*mid-a.a1,-179,a.a1-4)); }
-    }
-    layoutArc(a); requestRender(); renderArcsLive(a); return;
+    if(a.shape==="line"){ tryArcMove(a, ()=>lineDrag(a,d,p,e)); requestRender(); renderArcsLive(a); return; }
+    tryArcMove(a, ()=>{
+      if(d.h==="r"){ a.r = r2(clamp(Math.hypot(p.x-c.x,p.y-c.y),.6,40)); }
+      else if(d.h==="rot"){
+        const o=d.orig, oc={x:state.podium.x, y:state.podium.y+(o.off||0)};
+        const an0=deg(Math.atan2(d.x0-oc.x, oc.y-d.y0)), an=deg(Math.atan2(p.x-oc.x, oc.y-p.y));
+        const span=o.a1-o.a0; let mid=(o.a0+o.a1)/2 + normA(an-an0);
+        if(e.shiftKey) mid=Math.round(mid/5)*5;
+        mid=clamp(mid,-180+span/2,180-span/2); a.a0=r2(mid-span/2); a.a1=r2(mid+span/2);
+      }
+      else if(d.h==="off"){
+        Object.assign(a,{r:d.orig.r,a0:d.orig.a0,a1:d.orig.a1,off:d.orig.off||0});
+        let off=(d.orig.off||0)+(p.y-d.y0); if(ui.snapGrid) off=Math.round(off*10)/10;
+        setFlatten(a,off);
+      }
+      else {
+        const an = deg(Math.atan2(p.x-c.x, c.y-p.y)), mid=(d.orig.a0+d.orig.a1)/2;
+        if(d.h==="a0"){ a.a0 = r2(clamp(an,-179,a.a1-4)); if(e.shiftKey) a.a1 = r2(clamp(2*mid-a.a0,a.a0+4,179)); }
+        else { a.a1 = r2(clamp(an,a.a0+4,179)); if(e.shiftKey) a.a0 = r2(clamp(2*mid-a.a1,-179,a.a1-4)); }
+      }
+    });
+    requestRender(); renderArcsLive(a); return;
   }
   if(d.type==="arcbody"){
     const a = arcById(d.id), c=arcCenter(a);
     if(a.shape==="line"){
       if(!d.moved && Math.hypot(p.x-d.x0,p.y-d.y0)<.05) return;
       d.moved=true; const sn=v=>ui.snapGrid?Math.round(v*10)/10:v;
-      a.x=r2(sn(d.orig.x+p.x-d.x0)); a.y=r2(sn(d.orig.y+p.y-d.y0)); layoutArc(a); requestRender(); renderArcsLive(a); return;
+      tryArcMove(a, ()=>{ a.x=r2(sn(d.orig.x+p.x-d.x0)); a.y=r2(sn(d.orig.y+p.y-d.y0)); });
+      requestRender(); renderArcsLive(a); return;
     }
     /* dragging the body of an arc changes its radius */
     const d0 = Math.hypot(d.x0-c.x,d.y0-c.y), d1=Math.hypot(p.x-c.x,p.y-c.y);
     if(!d.moved && Math.abs(d1-d0)<.05) return;
-    d.moved=true; a.r = r2(clamp(d.orig.r + d1-d0,.6,40)); layoutArc(a); requestRender(); renderArcsLive(a); return;
+    d.moved=true;
+    tryArcMove(a, ()=>{ a.r = r2(clamp(d.orig.r + d1-d0,.6,40)); });
+    requestRender(); renderArcsLive(a); return;
   }
 });
 function endDrag(e){
@@ -3319,15 +3403,18 @@ function nudge(dx,dy){
   if(!s.length){
     const a = ui.activeArc && arcById(ui.activeArc);
     if(!a) return;
-    if(a.shape==="line"){ a.x=r2(a.x+dx); a.y=r2(a.y+dy); }
-    else {
-      if(dy) a.r = r2(clamp(a.r - dy, .6, 40));
-      if(dx){ const da = r2(dx * 5); a.a0 = r2(a.a0 + da); a.a1 = r2(a.a1 + da); }
-    }
-    layoutArc(a); state.layoutCustom=true; commit(); return;
+    const ok = tryArcMove(a, ()=>{
+      if(a.shape==="line"){ a.x=r2(a.x+dx); a.y=r2(a.y+dy); }
+      else {
+        if(dy) a.r = r2(clamp(a.r - dy, .6, 40));
+        if(dx){ const da = r2(dx * 5); a.a0 = r2(a.a0 + da); a.a1 = r2(a.a1 + da); }
+      }
+    });
+    if(ok){ state.layoutCustom=true; commit(); }
+    return;
   }
-  s.forEach(m=>{ detach(m); m.x=r2(m.x+dx); m.y=r2(m.y+dy); });
-  state.layoutCustom=true; commit();
+  const ok = tryMusMove(s, ()=>{ s.forEach(m=>{ detach(m); m.x=r2(m.x+dx); m.y=r2(m.y+dy); }); });
+  if(ok){ state.layoutCustom=true; commit(); }
 }
 function alignSel(mode){
   const s=selected(); if(s.length<2) return;
@@ -3989,18 +4076,22 @@ rightPane.addEventListener("change",e=>{
     const v=+tg.value; if(isNaN(v)) return;
     if(k==="riser"){ setRiser(state.musicians.filter(m=>a.members.includes(m.id)), v); return; }
     if(a.shape==="line"){
-      if(k==="len") a.len=r2(clamp(v,.6,60));
-      if(k==="ang") a.ang=r2(normA(v));
-      if(k==="x") a.x=r2(v);
-      if(k==="y") a.y=r2(v);
-      layoutArc(a); state.layoutCustom=true; commit(); return;
+      tryArcMove(a, ()=>{
+        if(k==="len") a.len=r2(clamp(v,.6,60));
+        if(k==="ang") a.ang=r2(normA(v));
+        if(k==="x") a.x=r2(v);
+        if(k==="y") a.y=r2(v);
+      });
+      state.layoutCustom=true; commit(); return;
     }
     const mid=(a.a0+a.a1)/2, span=a.a1-a.a0;
-    if(k==="r") a.r=r2(clamp(v,.6,40));
-    if(k==="span"){ const sp=clamp(v,4,358); a.a0=r2(mid-sp/2); a.a1=r2(mid+sp/2); }
-    if(k==="mid"){ a.a0=r2(v-span/2); a.a1=r2(v+span/2); }
-    if(k==="off") setFlatten(a,v);
-    layoutArc(a); state.layoutCustom=true; commit(); return;
+    tryArcMove(a, ()=>{
+      if(k==="r") a.r=r2(clamp(v,.6,40));
+      if(k==="span"){ const sp=clamp(v,4,358); a.a0=r2(mid-sp/2); a.a1=r2(mid+sp/2); }
+      if(k==="mid"){ a.a0=r2(v-span/2); a.a1=r2(v+span/2); }
+      if(k==="off") setFlatten(a,v);
+    });
+    state.layoutCustom=true; commit(); return;
   }
   if(tg.dataset.selp==="riser"){ const v=+tg.value; if(!isNaN(v)) setRiser(selected(), v); return; }
   if(tg.dataset.selp==="rst"){ setRiserStand(selected(), tg.checked); return; }
