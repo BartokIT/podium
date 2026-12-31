@@ -443,7 +443,7 @@ kbd{ font-family:var(--ui); font-size:12px; border:1px solid var(--line); border
     <p class="hint" style="margin-top:14px" data-i18n="help.presets"></p>
     <p class="hint" data-i18n="help.parts"></p>
     <p class="hint" data-i18n="help.view"></p>
-    <div class="btnrow"><button class="btn primary" id="helpClose" data-i18n="btn.close"></button></div>
+    <div class="btnrow" style="align-items:center"><span class="hint" id="appVer" style="margin:0 auto 0 0"></span><button class="btn primary" id="helpClose" data-i18n="btn.close"></button></div>
   </div>
 </div>
 
@@ -4541,6 +4541,7 @@ document.getElementById("bInstall").onclick = doInstall;
 instHelp.addEventListener("click", e=>{ if(e.target===instHelp) instHelp.classList.remove("on"); });
 
 /* ============================== LANGUAGE ============================== */
+const APP_VERSION = "v1.1.0";
 const HELP_ROWS = ["click","shift","ctrl","marquee","drag","alt","arrows","qe","o","handle","all","dup","del","undo","wheel","space","arc","keys"];
 const langHooks = [];
 function applyStatic(){
@@ -4550,6 +4551,7 @@ function applyStatic(){
   document.querySelectorAll("[data-i18n-title]").forEach(el=>{ el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   document.getElementById("helpRows").innerHTML = HELP_ROWS.map(k=>`<kbd>${esc(t(`help.${k}.k`))}</kbd><span>${esc(t(`help.${k}.d`))}</span>`).join("");
+  document.getElementById("appVer").textContent = `${t("app.name")} ${APP_VERSION}`;
   document.getElementById("hudPos").textContent = t("hud.pos",{x:"–", y:"–"});
   const sel = document.getElementById("langSel");
   sel.innerHTML = LANGS.map(([c,n])=>`<option value="${c}"${c===LANG?" selected":""}>${n}</option>`).join("");
