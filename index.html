@@ -2847,57 +2847,58 @@ function satMTV(P, Q){
   }
   return bestAx ? {x:bestAx[0]*minO, y:bestAx[1]*minO, d:minO} : null;
 }
-function riserOverlapDepth(){
+function riserOverlapSum(){
   const polys = riserGroups().map(rg=>riserCorners(riserRect(rg.ms)));
-  let maxD = 0;
+  let sum = 0;
   for(let i=0;i<polys.length;i++){
     for(let j=i+1;j<polys.length;j++){
       const mtv = satMTV(polys[i], polys[j]);
-      if(mtv && mtv.d > maxD) maxD = mtv.d;
+      if(mtv && mtv.d > .002) sum += mtv.d;
     }
   }
-  return maxD;
+  return sum;
+}
+function clampSwept(applyT, ov0, dist){
+  const bad = ()=>{ const ov = riserOverlapSum(); return ov > .005 && ov > ov0 + .001; };
+  const steps = Math.max(1, Math.min(24, Math.ceil(dist / .2)));
+  let hit = -1;
+  for(let k=1;k<=steps;k++){
+    applyT(k/steps);
+    if(bad()){ hit = k; break; }
+  }
+  if(hit < 0) return true;
+  let lo = (hit-1)/steps, hi = hit/steps;
+  for(let i=0;i<7;i++){
+    const mid = (lo+hi)/2;
+    applyT(mid);
+    if(bad()) hi = mid; else lo = mid;
+  }
+  applyT(lo);
+  return lo > 1e-3;
 }
 function tryArcMove(a, fn){
   const prev = {x:a.x, y:a.y, ang:a.ang, len:a.len, r:a.r, a0:a.a0, a1:a.a1, off:a.off};
-  const ov0 = riserOverlapDepth();
+  const ov0 = riserOverlapSum();
   fn(); layoutArc(a);
-  const ov1 = riserOverlapDepth();
-  if(ov1 <= .005 || ov1 <= ov0 + .001) return true;
   const next = {x:a.x, y:a.y, ang:a.ang, len:a.len, r:a.r, a0:a.a0, a1:a.a1, off:a.off};
+  const dist = Math.hypot((next.x||0)-(prev.x||0), (next.y||0)-(prev.y||0)) + Math.abs((next.r||0)-(prev.r||0)) + Math.abs((next.len||0)-(prev.len||0));
   const applyT = t=>{
     for(const k of ["x","y","ang","len","r","a0","a1","off"]){
       if(typeof prev[k]==="number" && typeof next[k]==="number") a[k] = r2(prev[k] + (next[k]-prev[k])*t);
     }
     layoutArc(a);
   };
-  let lo = 0, hi = 1;
-  for(let i=0;i<7;i++){
-    const mid = (lo+hi)/2;
-    applyT(mid);
-    const ov = riserOverlapDepth();
-    if(ov <= .005 || ov <= ov0 + .001) lo = mid; else hi = mid;
-  }
-  applyT(lo);
-  return lo > 1e-3;
+  return clampSwept(applyT, ov0, dist);
 }
 function tryMusMove(ms, fn){
   const prev = ms.map(m=>({m, x:m.x, y:m.y}));
-  const ov0 = riserOverlapDepth();
+  const ov0 = riserOverlapSum();
   fn();
-  const ov1 = riserOverlapDepth();
-  if(ov1 <= .005 || ov1 <= ov0 + .001) return true;
   const next = ms.map(m=>({x:m.x, y:m.y}));
+  let dist = 0;
+  prev.forEach((p,i)=>{ dist = Math.max(dist, Math.hypot(next[i].x-p.x, next[i].y-p.y)); });
   const applyT = t=>{ prev.forEach((p,i)=>{ p.m.x=r2(p.x+(next[i].x-p.x)*t); p.m.y=r2(p.y+(next[i].y-p.y)*t); }); };
-  let lo = 0, hi = 1;
-  for(let i=0;i<7;i++){
-    const mid = (lo+hi)/2;
-    applyT(mid);
-    const ov = riserOverlapDepth();
-    if(ov <= .005 || ov <= ov0 + .001) lo = mid; else hi = mid;
-  }
-  applyT(lo);
-  return lo > 1e-3;
+  return clampSwept(applyT, ov0, dist);
 }
 function shapeSVG(m, stand){
   const I = inst(m.key), col = FAM[I.f].c, w=I.w, d=I.d, hw=w/2, hd=d/2, kind = I.s||"seat";
@@ -4541,7 +4542,7 @@ document.getElementById("bInstall").onclick = doInstall;
 instHelp.addEventListener("click", e=>{ if(e.target===instHelp) instHelp.classList.remove("on"); });
 
 /* ============================== LANGUAGE ============================== */
-const APP_VERSION = "v1.1.0";
+const APP_VERSION = "v1.1.1";
 const HELP_ROWS = ["click","shift","ctrl","marquee","drag","alt","arrows","qe","o","handle","all","dup","del","undo","wheel","space","arc","keys"];
 const langHooks = [];
 function applyStatic(){
@@ -4584,6 +4585,7 @@ document.getElementById("langSel").addEventListener("change", e=>setLang(e.targe
 </script>
 <script src="config.js"></script>
 <script src="drive.js"></script>
+<script src="cloud.js"></script>
 <script>
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
