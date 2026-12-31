@@ -8,17 +8,17 @@ A web app for seating the players of a wind orchestra or concert band on stage. 
 
 ## Features
 
-- **Ready-made, editable ensembles**: symphonic wind orchestra, wind ensemble (Fennell model), Italian band with flugelhorns, youth band, Harmoniemusik, brass and percussion, British brass band, fanfare band. Every preset can be edited, duplicated or created from scratch.
-- **Layout types** with descriptions and reference texts: concentric semicircles, wind ensemble by choirs, Italian band, European harmonie, sectors by family, chamber semicircle, brass band, straight rows. These are editable presets too, band by band.
-- **Real footprints** for chair, stand and instrument, all adjustable; percussion, harp and piano get their own space.
-- **Musician, stand and instrument** as separate parts of each position: a bulky instrument (timpani, xylophone…) can stand without its musician, a music stand can be shared by several musicians or removed, and single positions or whole rows can go on a **riser**, drawn as a light dashed outline with its height in cm. The analysis counts musicians, stands and risers.
-- **Ensembles remember their set-up**: shared stands, risers and instruments without musician are saved with the ensemble (by instrument and stand number) and applied every time it is placed on stage. Regenerating with another layout keeps them.
+- **Ready-made, editable ensembles**: symphonic wind orchestra, wind ensemble (Fennell model), Italian band with flugelhorns, youth band, Harmoniemusik, brass and percussion, British brass band, fanfare band. Every preset is saved as a complete **ensemble + layout + stage** triplet and can be edited, duplicated, created from scratch or deleted directly from its card.
+- **Layout types and custom snapshots** with descriptions and reference texts: concentric semicircles, wind ensemble by choirs, Italian band, European harmonie, sectors by family, chamber semicircle, brass band, straight rows. Layouts can be edited band by band or deleted directly; moving musicians on stage automatically tracks a **custom layout snapshot** that can be saved together with the ensemble to restore exact positions later.
+- **Real footprints** for chair, stand and instrument, all adjustable; percussion, harp and piano get their own space. Musicians are drawn cleanly without bounding boxes so rectangles on the plan represent physical risers.
+- **Musician, stand, instrument and modular risers**: a bulky instrument (timpani, xylophone…) can stand without its musician, a music stand can be shared or removed, and single positions, selected groups or whole rows can go on a **unified modular riser** (default `2 × 1 m`, or `1 × 2 m` with stand on top for percussion, customizable in the Stage panel). Risers show dashed seams between modules, height-coded colours (`20 cm` green, `40 cm` white with high-contrast dark stands, `60 cm` red up to `100 cm`), and a per-riser option to keep music stands on the floor or on top of the riser.
+- **Ensembles remember their set-up**: shared stands, risers (including groups and stand placement) and instruments without musician are saved with the ensemble (by instrument and stand number) and applied every time it is placed on stage.
 - **Starts on an empty stage**: choose an ensemble to begin, or resume the last plan with one click.
-- **Checklist for the stage crew**: musicians expected, chairs, music stands, risers by height (with their area) and instruments without musician, shown in the side panel and optionally added to PNG and SVG exports with tick boxes.
-- **Arcs and straight rows** drawn on the plan and edited with handles: radius, span, rotation, flattening, length, tilt. Any row can switch between curved and straight; players redistribute automatically.
+- **Checklist for the stage crew**: musicians expected, chairs, music stands, risers by height (with module count and area) and instruments without musician, shown in the side panel and optionally added to the PDF export with tick boxes.
+- **Arcs (`A1`, `A2`, …) and straight rows (`F1`, `F2`, …)** drawn on the plan and edited with handles or arrow keys: radius, span, rotation, flattening, length, tilt. Any row can switch between curved and straight; players redistribute automatically.
 - **Multiple selection** by click or rectangle, moving, alignment, rotation handle, “always face the conductor” option.
 - **Automatic checks**: overlaps, seats off the stage, footprint and density.
-- **Export** to PNG and SVG, projects saved and opened as JSON, unlimited undo and redo.
+- **Export and saving**: high-resolution **PDF** export, complete **JSON** project save/load (exporting and restoring the full library of ensembles, layouts and stages) with file name selection, and unlimited undo/redo.
 - **Google Drive**: automatic saving, project list, conflict detection between devices, preset sync.
 - **Installable app (PWA)** that also works offline.
 - **Eight languages**, detected from the browser and switchable from the toolbar.

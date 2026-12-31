@@ -249,7 +249,7 @@ main.stage{ position:relative; min-width:0; min-height:0; background:var(--canva
 .out-o{ fill:none; stroke:var(--caution); stroke-width:2; stroke-dasharray:2 3; }
 svg *{ vector-effect:non-scaling-stroke; }
 .lbl, .lbl *, .riser-t{ vector-effect:none; }
-.riser{ fill:var(--ink); fill-opacity:.04; stroke:var(--ink); stroke-opacity:.6; stroke-width:1.2; stroke-dasharray:5 3; }
+.riser{ fill:var(--ink); fill-opacity:.09; stroke:var(--ink); stroke-opacity:.7; stroke-width:1.6; }
 .riser-t{ fill:var(--ink); font-family:var(--cond); font-weight:600; paint-order:stroke; stroke:var(--label-halo); stroke-linejoin:round; }
 .plbl{ display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
 .legend.syms{ margin-top:10px; }
@@ -257,9 +257,11 @@ svg *{ vector-effect:non-scaling-stroke; }
 
 .ebtn{ margin-left:6px; width:26px; height:24px; border:1px solid transparent; border-radius:5px; background:transparent; color:var(--muted); display:inline-flex; align-items:center; justify-content:center; flex:none; }
 .ebtn:hover{ border-color:var(--line); background:var(--panel2); color:var(--ink); }
+.ebtn.del:hover,.ebtn.del.confirm{ border-color:var(--warn); color:var(--warn); background:color-mix(in srgb, var(--warn) 10%, transparent); }
 .ebtn svg{ width:14px; height:14px; }
 .card .ct .ebtn{ margin-left:auto; align-self:center; }
 .card .ct em + .ebtn{ margin-left:6px; }
+.card .ct .ebtn + .ebtn{ margin-left:2px; }
 .linkbtn.danger{ color:var(--warn); }
 .badge.mine{ color:var(--accent); }
 .pchip{ display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--panel2); border-radius:14px; padding-right:2px; }
@@ -398,8 +400,7 @@ kbd{ font-family:var(--ui); font-size:12px; border:1px solid var(--line); border
       <button class="tb sec2" id="bArcs" data-i18n-title="tb.arcs.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16a8 8 0 0 1 16 0M6 16a4 4 0 0 1 8 0"/></svg><span class="tl opt" data-i18n="tb.arcs"></span></button>
       <button class="tb sec2" id="bLbl" data-i18n-title="tb.labels.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h12M10 5v11M7 16h6"/></svg><span class="tl opt" data-i18n="tb.labels"></span></button>
       <span class="tsep sec2"></span>
-      <button class="tb sec2" id="bPng" data-i18n-title="tb.png.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h14v12H3z"/><path d="m3 13 4-4 4 4 2-2 4 4"/></svg><span class="tl">PNG</span></button>
-      <button class="tb sec2" id="bSvg" data-i18n-title="tb.svg.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h5M11 16h5"/><circle cx="4" cy="16" r="1.5"/><circle cx="16" cy="4" r="1.5"/></svg><span class="tl">SVG</span></button>
+      <button class="tb sec2" id="bPdf" data-i18n-title="tb.pdf.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2.5h7l3.5 3.5V17.5h-10.5z"/><path d="M12 2.5V6h3.5M7.5 10.5h5M7.5 13.5h3.5"/></svg><span class="tl">PDF</span></button>
       <button class="tb sec2" id="bSave" data-i18n-title="tb.save.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h10l3 3v11H4z"/><path d="M7 3v5h6V3M7 17v-5h7v5"/></svg><span class="tl opt" data-i18n="tb.save"></span></button>
       <button class="tb sec2" id="bOpen" data-i18n-title="tb.open.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h5l2 2h7v9H3z"/></svg><span class="tl opt" data-i18n="tb.open"></span></button>
       <button class="tb sec2" id="bInstall" data-i18n-title="tb.install.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M10 6v6m-2.5-2.5L10 12l2.5-2.5M8.5 15.5h3"/></svg><span class="tl opt" data-i18n="tb.install"></span></button>
@@ -473,7 +474,7 @@ I18N.en = {
 "tb.snap":"Snap","tb.snap.t":"Snap to a 10 cm grid",
 "tb.arcs":"Rows","tb.arcs.t":"Show rows and arcs (A)",
 "tb.labels":"Labels","tb.labels.t":"Labels (L)",
-"tb.png.t":"Export the plan as a PNG image","tb.svg.t":"Export the plan as a vector SVG",
+"tb.pdf.t":"Export the plan as a PDF document",
 "tb.save":"Save","tb.save.t":"Save the project (JSON)",
 "tb.open":"Open","tb.open.t":"Open a saved project",
 "tb.install":"Install","tb.install.t":"Install as an app on your phone or computer",
@@ -493,7 +494,7 @@ I18N.en = {
 "count.add":"Add {name}","count.remove":"Remove {name}",
 "misc.untitled":"Untitled",
 "plan.front":"Front of stage, audience","plan.left":"Conductor’s left","plan.right":"Conductor’s right","plan.conductor":"Conductor",
-"arc.tag":"A{n}","arc.select.t":"Select row {tag}",
+"arc.tag":"A{n}","line.tag":"F{n}","arc.select.t":"Select row {tag}",
 "hint.arc":"{tag}, {count}. Square: radius. End circles: span (Shift for symmetric). ↻: rotation (Shift for 5° steps). Diamond at the centre: flattening. Esc or click the label to deselect.",
 "hint.line":"Straight row {tag}, {count}. Square or line: move. End circles: length (Shift to tilt too). ↻: tilt (Shift for 5° steps). Esc or click the label to deselect.",
 "h.radius":"r {v} m","h.radius.t":"Drag to change the radius",
@@ -509,7 +510,7 @@ I18N.en = {
 "form.instr":"Instrumentation","form.changed":"The instrumentation has changed.",
 "form.showAll":"Show all instruments","form.showPresent":"Show only the instruments in use",
 "lay.title":"Layout type","lay.hint":"Each proposal names the practice it follows and its reference texts.",
-"lay.changed":"Presets or instrumentation have changed.",
+"lay.changed":"Presets or instrumentation have changed.","lay.custom":"Custom layout","lay.custom.d":"Positions edited by hand on the stage. Save the ensemble or layout as a preset to reuse them.","lay.saveCurrent":"Save current layout",
 "lay.recommended":"Recommended for this ensemble","lay.use":"Best for:","lay.refs":"Reference texts",
 "lay.noRefs":"No texts given.","lay.refsNote":"Check edition and pages before quoting in concert programmes or theses.",
 "lay.new":"New layout","lay.dup":"Duplicate the active one",
@@ -522,6 +523,7 @@ I18N.en = {
 "size.title":"Footprints","size.aside":"chair, stand and instrument","size.hint":"Values in metres, width × depth. Percussion includes the player’s space.",
 "size.inst":"Instrument","size.w":"Width","size.d":"Depth","size.reset":"Restore standard values",
 "size.note":"Indicative values from common staging practice; for riser planning see also Wenger Corporation, Planning Guide for School Music Facilities.",
+"riser.title":"Riser modules","riser.hint":"Standard module is 2 × 1 m (1 × 2 m for percussion). You can choose per riser whether stands sit on top or on the floor.","riser.mw":"Module width (m)","riser.md":"Module depth (m)","riser.standsOn":"Music stand on top of the riser",
 "sel.title":"Selection","sel.hint":"Click a musician or drag a rectangle to select several. Shift or Ctrl add to the selection.",
 "sel.addLabel":"Add a seat","sel.add":"Add to stage","sel.all":"Select all",
 "sel.inst":"Instrument","sel.num":"Stand no.","sel.tilt":"Orientation (°)","sel.tiltAuto":"Automatic: changing it turns off facing the conductor",
@@ -548,15 +550,15 @@ I18N.en = {
 "ana.out.one":"{n} seat is off the stage.","ana.out.other":"{n} seats are off the stage.",
 "ana.select":"Select","ana.ok":"No overlaps: every seat is on the stage.","ana.full":"Very full stage: more than 55% is taken by footprints, aisles will be narrow.",
 "leg.title":"Legend","leg.note":"Dashed red outline: overlap. Orange outline: off the stage.",
-"form.empty":"Empty stage","empty.title":"Empty stage","empty.text":"Choose a concert ensemble to place the musicians, or add positions one by one from the Selection panel.","empty.choose":"Choose an ensemble","empty.resume":"Resume the last plan ({count})","mat.title":"Checklist","mat.people":"Musicians expected","mat.chairs":"Chairs","mat.stands":"Music stands","mat.shared.one":"{n} shared","mat.shared.other":"{n} shared","mat.risers":"Risers","mat.none":"none","mat.riserH":"Risers {h} cm","mat.riserV":"{count}, about {a} m²","mat.line":"{k}: {v}","mat.export":"Add the checklist to PNG and SVG exports","mat.empty":"The stage is empty.","mat.note":"Riser areas add up the footprints of the raised positions: round them up to your riser modules.","ed.form.parts":"Stands, risers and instruments without musician","ed.form.partsHint":"Saved by instrument and stand number, and applied every time the ensemble is placed on stage.","ed.form.partsNone":"Nothing set: every musician has their own stand and no one is on a riser.","ed.form.partsFromStage":"Take from the stage","ed.form.partsClear":"Clear","parts.shared.one":"{n} shared stand","parts.shared.other":"{n} shared stands","parts.noStand.one":"{n} position without stand","parts.noStand.other":"{n} positions without stand","parts.risers.one":"{n} position on a riser","parts.risers.other":"{n} positions on risers","parts.np.one":"{n} instrument without musician","parts.np.other":"{n} instruments without musician",
+"form.empty":"Empty stage","empty.title":"Empty stage","empty.text":"Choose a concert ensemble to place the musicians, or add positions one by one from the Selection panel.","empty.choose":"Choose an ensemble","empty.resume":"Resume the last plan ({count})","mat.title":"Checklist","mat.people":"Musicians expected","mat.chairs":"Chairs","mat.stands":"Music stands","mat.shared.one":"{n} shared","mat.shared.other":"{n} shared","mat.risers":"Risers","mat.none":"none","mat.riserH":"Risers {h} cm","mat.riserV":"{count}, about {a} m²","mat.riserM":"{count}, {mods} ({a} m²)","count.modules.one":"{n} module","count.modules.other":"{n} modules","mat.line":"{k}: {v}","mat.export":"Add the checklist to PDF export","mat.empty":"The stage is empty.","mat.note":"Riser areas add up the footprints of the raised positions: round them up to your riser modules.","ed.form.parts":"Stands, risers and instruments without musician","ed.form.partsHint":"Saved by instrument and stand number, and applied every time the ensemble is placed on stage.","ed.form.partsNone":"Nothing set: every musician has their own stand and no one is on a riser.","ed.form.partsFromStage":"Take from the stage","ed.form.partsClear":"Clear","parts.shared.one":"{n} shared stand","parts.shared.other":"{n} shared stands","parts.noStand.one":"{n} position without stand","parts.noStand.other":"{n} positions without stand","parts.risers.one":"{n} position on a riser","parts.risers.other":"{n} positions on risers","parts.np.one":"{n} instrument without musician","parts.np.other":"{n} instruments without musician",
 "part.player":"Musician","part.present":"Present","part.instOnly":"Instrument only","part.stand":"Music stand","part.own":"Own","part.shared":"Shared","part.none":"None","part.sharedWith":"Shares the stand with {list}.","part.shareHint":"To share a stand, select two or more musicians and press Shared.","part.riser":"Riser height (cm)","arcs.riser":"Riser for the whole row (cm)","toast.shareNeed":"Select at least two positions to share a stand","toast.shared":"{n} musicians now share one stand","ana.instOnly":"Instruments without musician","sym.title":"Symbols","sym.player":"Musician","sym.stand":"Music stand","sym.shared":"Stand shared by several musicians","sym.riser":"Riser, with its height in cm","sym.instOnly":"Instrument without musician","help.parts":"Each position is made of the musician, the music stand and, for bulky instruments, the instrument. In the Selection panel you can leave only the instrument, share one stand among several musicians or remove it, and put single positions or whole rows on a riser.",
-"preset.edit.t":"Edit the preset “{name}”","preset.mine":"Personal preset","preset.reset":"Restore the original presets","preset.resetConfirm":"Confirm: restore the original presets","preset.copyOf":"{name} (copy)",
+"preset.edit.t":"Edit the preset “{name}”","preset.del.t":"Delete the preset “{name}”","preset.delConfirm.t":"Click again to delete “{name}”","preset.mine":"Personal preset","preset.reset":"Restore the original presets","preset.resetConfirm":"Confirm: restore the original presets","preset.copyOf":"{name} (copy)",
 "ed.title.form.edit":"Edit ensemble: {name}","ed.title.form.new":"New ensemble preset",
 "ed.title.lay.edit":"Edit layout: {name}","ed.title.lay.new":"New layout preset",
 "ed.title.stage.edit":"Edit stage: {name}","ed.title.stage.new":"New stage preset",
 "ed.name":"Name","ed.desc":"Description",
-"ed.form.ph":"E.g. Town band, summer concert","ed.form.lay":"Recommended layout","ed.form.fromStage":"Use current instrumentation","ed.form.zero":"Clear",
-"ed.lay.ph":"E.g. Band with percussion at the sides","ed.lay.kind":"Layout type","ed.lay.span":"Initial arc span (°)","ed.lay.spanPh":"from settings",
+"ed.form.ph":"E.g. Town band, summer concert","ed.form.lay":"Recommended layout","ed.form.layCur":"Custom layout (current stage snapshot)","ed.form.stage":"Stage","ed.form.stageCur":"Current stage ({w}×{d})","ed.form.fromStage":"Use current instrumentation","ed.form.zero":"Clear",
+"ed.lay.ph":"E.g. Band with percussion at the sides","ed.lay.kind":"Layout type","ed.lay.span":"Initial arc span (°)","ed.lay.spanPh":"from settings","ed.lay.snapNote":"Exact positions saved from the stage ({positions}, {rows}).","ed.lay.snapUpdate":"Update snapshot from stage",
 "ed.lay.use":"Best for","ed.lay.refs":"Reference texts, one per line",
 "ed.lay.order":"Order from the conductor’s left to right","ed.lay.bands":"Bands, from the first (nearest the conductor) to the last",
 "ed.lay.oneHint":"Instruments are placed in this order, on one or more arcs depending on the space.",
@@ -581,8 +583,8 @@ I18N.en = {
 "toast.faceOn":"Always facing the conductor: orientation updates automatically","toast.faceOff":"Free orientation: you can rotate by hand",
 "toast.renum":"Stands renumbered from the conductor outwards","toast.sizesReset":"Standard footprints restored",
 "toast.snapOn":"Snapping to the 10 cm grid is on","toast.snapOff":"Grid snapping is off",
-"toast.saved":"File saved","toast.saveCancelled":"Save cancelled","toast.savePending":"A save is already waiting for confirmation","toast.saveUnavailable":"Saving files is not available in this view","toast.download":"Download started",
-"toast.pngFail":"Could not create the PNG","toast.pngFail2":"Could not create the PNG in this view: use the SVG export",
+"toast.saved":"File saved","toast.saveCancelled":"Save cancelled","toast.savePending":"A save is already waiting for confirmation","toast.saveUnavailable":"Saving files is not available in this view","toast.download":"Download started","save.prompt":"File name:",
+"toast.pdfFail":"Could not create the PDF",
 "toast.opened":"Project opened","toast.invalid":"The file is not a valid Podium project","toast.resumed":"Resumed your previous session",
 "toast.presetsReset":"Original presets restored","toast.presetUpdated":"Preset updated","toast.presetCreated":"Preset created","toast.presetDeleted":"Preset deleted",
 "toast.installed":"App installed",
@@ -687,7 +689,7 @@ I18N.it = {
 "tb.snap":"Aggancio","tb.snap.t":"Aggancio alla griglia di 10 cm",
 "tb.arcs":"Archi","tb.arcs.t":"Mostra archi e file (A)",
 "tb.labels":"Etichette","tb.labels.t":"Etichette (L)",
-"tb.png.t":"Esporta la pianta come immagine PNG","tb.svg.t":"Esporta la pianta come SVG vettoriale",
+"tb.pdf.t":"Esporta la pianta in PDF",
 "tb.save":"Salva","tb.save.t":"Salva il progetto (JSON)",
 "tb.open":"Apri","tb.open.t":"Apri un progetto salvato",
 "tb.install":"Installa","tb.install.t":"Installa come app sul telefono o sul computer",
@@ -707,7 +709,7 @@ I18N.it = {
 "count.add":"Aggiungi {name}","count.remove":"Togli {name}",
 "misc.untitled":"Senza nome",
 "plan.front":"Proscenio, pubblico","plan.left":"Sinistra del direttore","plan.right":"Destra del direttore","plan.conductor":"Direttore",
-"arc.tag":"A{n}","arc.select.t":"Seleziona la fila {tag}",
+"arc.tag":"A{n}","line.tag":"F{n}","arc.select.t":"Seleziona la fila {tag}",
 "hint.arc":"{tag}, {count}. Quadrato: raggio. Cerchi agli estremi: apertura (Maiusc simmetrica). ↻: rotazione (Maiusc a passi di 5°). Rombo al centro: appiattimento. Esc o clic sull’etichetta per deselezionare.",
 "hint.line":"Fila rettilinea {tag}, {count}. Quadrato o linea: sposta. Cerchi agli estremi: lunghezza (Maiusc anche inclinazione). ↻: inclinazione (Maiusc a passi di 5°). Esc o clic sull’etichetta per deselezionare.",
 "h.radius":"r {v} m","h.radius.t":"Trascina per cambiare il raggio",
@@ -723,7 +725,7 @@ I18N.it = {
 "form.instr":"Organico","form.changed":"L’organico è cambiato.",
 "form.showAll":"Mostra tutti gli strumenti","form.showPresent":"Mostra solo gli strumenti presenti",
 "lay.title":"Tipologia di disposizione","lay.hint":"Ogni proposta indica la prassi a cui si ispira e i testi di riferimento.",
-"lay.changed":"Preset o organico modificati.",
+"lay.changed":"Preset o organico modificati.","lay.custom":"Disposizione personalizzata","lay.custom.d":"Posizioni modificate a mano sul palco. Salva la formazione o la disposizione come preset per riusarle.","lay.saveCurrent":"Salva la disposizione attuale",
 "lay.recommended":"Consigliata per questa formazione","lay.use":"Indicata per:","lay.refs":"Testi di riferimento",
 "lay.noRefs":"Nessun testo indicato.","lay.refsNote":"Verifica edizione e pagine prima di citare in programmi di sala o tesi.",
 "lay.new":"Nuova disposizione","lay.dup":"Duplica quella attiva",
@@ -736,6 +738,7 @@ I18N.it = {
 "size.title":"Ingombri","size.aside":"sedia, leggio e strumento","size.hint":"Valori in metri, larghezza × profondità. Le percussioni comprendono lo spazio dell’esecutore.",
 "size.inst":"Strumento","size.w":"Larg.","size.d":"Prof.","size.reset":"Ripristina valori standard",
 "size.note":"Valori indicativi ricavati dalla prassi di allestimento; per il dimensionamento delle pedane si veda anche Wenger Corporation, Planning Guide for School Music Facilities.",
+"riser.title":"Modularità pedane","riser.hint":"Modulo standard 2 × 1 m (1 × 2 m con leggio sopra per le percussioni). Puoi scegliere per ogni singola pedana se tenere il leggio sopra o sotto.","riser.mw":"Larghezza modulo (m)","riser.md":"Profondità modulo (m)","riser.standsOn":"Leggio sopra la pedana",
 "sel.title":"Selezione","sel.hint":"Clicca su un musicista o trascina un rettangolo per selezionarne più di uno. Maiusc o Ctrl aggiungono alla selezione.",
 "sel.addLabel":"Aggiungi una seduta","sel.add":"Aggiungi al palco","sel.all":"Seleziona tutti",
 "sel.inst":"Strumento","sel.num":"Leggio n.","sel.tilt":"Inclinazione (°)","sel.tiltAuto":"Automatica: cambiandola disattivi l’orientamento verso il direttore",
@@ -762,15 +765,15 @@ I18N.it = {
 "ana.out.one":"{n} seduta esce dal palco.","ana.out.other":"{n} sedute escono dal palco.",
 "ana.select":"Seleziona","ana.ok":"Nessuna sovrapposizione: tutte le sedute stanno sul palco.","ana.full":"Palco molto pieno: oltre il 55% è occupato dagli ingombri, i passaggi saranno stretti.",
 "leg.title":"Legenda","leg.note":"Bordo rosso tratteggiato: sovrapposizione. Bordo arancio: fuori dal palco.",
-"form.empty":"Palco vuoto","empty.title":"Palco vuoto","empty.text":"Scegli una formazione del concerto per disporre i musicisti, oppure aggiungi le posizioni una alla volta dal pannello Selezione.","empty.choose":"Scegli una formazione","empty.resume":"Riprendi l’ultima pianta ({count})","mat.title":"Materiale da portare","mat.people":"Musicisti previsti","mat.chairs":"Sedie","mat.stands":"Leggii","mat.shared.one":"{n} condiviso","mat.shared.other":"{n} condivisi","mat.risers":"Pedane","mat.none":"nessuna","mat.riserH":"Pedane da {h} cm","mat.riserV":"{count}, circa {a} m²","mat.line":"{k}: {v}","mat.export":"Aggiungi l’elenco all’esportazione PNG e SVG","mat.empty":"Il palco è vuoto.","mat.note":"La superficie delle pedane somma gli ingombri delle posizioni rialzate: arrotondala ai moduli disponibili.","ed.form.parts":"Leggii, pedane e strumenti senza musicista","ed.form.partsHint":"Vengono salvati per strumento e numero di leggio e applicati ogni volta che la formazione viene disposta sul palco.","ed.form.partsNone":"Nessuna impostazione: ogni musicista ha il proprio leggio e nessuno è su pedana.","ed.form.partsFromStage":"Prendi dal palco","ed.form.partsClear":"Azzera","parts.shared.one":"{n} leggio condiviso","parts.shared.other":"{n} leggii condivisi","parts.noStand.one":"{n} posizione senza leggio","parts.noStand.other":"{n} posizioni senza leggio","parts.risers.one":"{n} posizione su pedana","parts.risers.other":"{n} posizioni su pedana","parts.np.one":"{n} strumento senza musicista","parts.np.other":"{n} strumenti senza musicista",
+"form.empty":"Palco vuoto","empty.title":"Palco vuoto","empty.text":"Scegli una formazione del concerto per disporre i musicisti, oppure aggiungi le posizioni una alla volta dal pannello Selezione.","empty.choose":"Scegli una formazione","empty.resume":"Riprendi l’ultima pianta ({count})","mat.title":"Materiale da portare","mat.people":"Musicisti previsti","mat.chairs":"Sedie","mat.stands":"Leggii","mat.shared.one":"{n} condiviso","mat.shared.other":"{n} condivisi","mat.risers":"Pedane","mat.none":"nessuna","mat.riserH":"Pedane da {h} cm","mat.riserV":"{count}, circa {a} m²","mat.riserM":"{count}, {mods} ({a} m²)","count.modules.one":"{n} modulo","count.modules.other":"{n} moduli","mat.line":"{k}: {v}","mat.export":"Aggiungi l’elenco all’esportazione PDF","mat.empty":"Il palco è vuoto.","mat.note":"La superficie delle pedane somma gli ingombri delle posizioni rialzate: arrotondala ai moduli disponibili.","ed.form.parts":"Leggii, pedane e strumenti senza musicista","ed.form.partsHint":"Vengono salvati per strumento e numero di leggio e applicati ogni volta che la formazione viene disposta sul palco.","ed.form.partsNone":"Nessuna impostazione: ogni musicista ha il proprio leggio e nessuno è su pedana.","ed.form.partsFromStage":"Prendi dal palco","ed.form.partsClear":"Azzera","parts.shared.one":"{n} leggio condiviso","parts.shared.other":"{n} leggii condivisi","parts.noStand.one":"{n} posizione senza leggio","parts.noStand.other":"{n} posizioni senza leggio","parts.risers.one":"{n} posizione su pedana","parts.risers.other":"{n} posizioni su pedana","parts.np.one":"{n} strumento senza musicista","parts.np.other":"{n} strumenti senza musicista",
 "part.player":"Musicista","part.present":"Presente","part.instOnly":"Solo strumento","part.stand":"Leggio","part.own":"Proprio","part.shared":"Condiviso","part.none":"Nessuno","part.sharedWith":"Condivide il leggio con {list}.","part.shareHint":"Per condividere un leggio seleziona due o più musicisti e premi Condiviso.","part.riser":"Altezza pedana (cm)","arcs.riser":"Pedana per tutta la fila (cm)","toast.shareNeed":"Seleziona almeno due posizioni per condividere un leggio","toast.shared":"{n} musicisti ora condividono un leggio","ana.instOnly":"Strumenti senza musicista","sym.title":"Simboli","sym.player":"Musicista","sym.stand":"Leggio","sym.shared":"Leggio condiviso da più musicisti","sym.riser":"Pedana, con l’altezza in cm","sym.instOnly":"Strumento senza musicista","help.parts":"Ogni posizione è composta dal musicista, dal leggio e, per gli strumenti ingombranti, dallo strumento. Nel pannello Selezione puoi lasciare solo lo strumento, far condividere un leggio a più musicisti o toglierlo, e mettere su una pedana singole posizioni o intere file.",
-"preset.edit.t":"Modifica il preset “{name}”","preset.mine":"Preset personale","preset.reset":"Ripristina i preset originali","preset.resetConfirm":"Conferma: ripristina i preset originali","preset.copyOf":"{name} (copia)",
+"preset.edit.t":"Modifica il preset “{name}”","preset.del.t":"Elimina il preset “{name}”","preset.delConfirm.t":"Clicca di nuovo per eliminare “{name}”","preset.mine":"Preset personale","preset.reset":"Ripristina i preset originali","preset.resetConfirm":"Conferma: ripristina i preset originali","preset.copyOf":"{name} (copia)",
 "ed.title.form.edit":"Modifica formazione: {name}","ed.title.form.new":"Nuovo preset di formazione",
 "ed.title.lay.edit":"Modifica disposizione: {name}","ed.title.lay.new":"Nuovo preset di disposizione",
 "ed.title.stage.edit":"Modifica palco: {name}","ed.title.stage.new":"Nuovo preset di palco",
 "ed.name":"Nome","ed.desc":"Descrizione",
-"ed.form.ph":"Es. Banda cittadina, concerto estivo","ed.form.lay":"Disposizione consigliata","ed.form.fromStage":"Usa l’organico attuale","ed.form.zero":"Azzera",
-"ed.lay.ph":"Es. Banda con percussioni ai lati","ed.lay.kind":"Tipo di disposizione","ed.lay.span":"Apertura iniziale degli archi (°)","ed.lay.spanPh":"dai parametri",
+"ed.form.ph":"Es. Banda cittadina, concerto estivo","ed.form.lay":"Disposizione consigliata","ed.form.layCur":"Disposizione personalizzata (fotografia attuale)","ed.form.stage":"Palco","ed.form.stageCur":"Palco attuale ({w}×{d})","ed.form.fromStage":"Usa l’organico attuale","ed.form.zero":"Azzera",
+"ed.lay.ph":"Es. Banda con percussioni ai lati","ed.lay.kind":"Tipo di disposizione","ed.lay.span":"Apertura iniziale degli archi (°)","ed.lay.spanPh":"dai parametri","ed.lay.snapNote":"Posizioni esatte salvate dal palco ({positions}, {rows}).","ed.lay.snapUpdate":"Aggiorna fotografia dal palco",
 "ed.lay.use":"Indicata per","ed.lay.refs":"Testi di riferimento, uno per riga",
 "ed.lay.order":"Ordine da sinistra a destra del direttore","ed.lay.bands":"Fasce, dalla prima (vicina al direttore) all’ultima",
 "ed.lay.oneHint":"Gli strumenti si dispongono nell’ordine indicato, su uno o più archi a seconda dello spazio.",
@@ -795,8 +798,8 @@ I18N.it = {
 "toast.faceOn":"Sempre rivolti al direttore: l’inclinazione si aggiorna da sola","toast.faceOff":"Inclinazione libera: puoi ruotare a mano",
 "toast.renum":"Leggii rinumerati dal direttore verso il fondo","toast.sizesReset":"Ingombri standard ripristinati",
 "toast.snapOn":"Aggancio alla griglia di 10 cm attivo","toast.snapOff":"Aggancio alla griglia disattivato",
-"toast.saved":"File salvato","toast.saveCancelled":"Salvataggio annullato","toast.savePending":"Un salvataggio è già in attesa di conferma","toast.saveUnavailable":"Salvataggio di file non disponibile in questa vista","toast.download":"Download avviato",
-"toast.pngFail":"Impossibile generare il PNG","toast.pngFail2":"Impossibile generare il PNG in questa vista: usa l’esportazione SVG",
+"toast.saved":"File salvato","toast.saveCancelled":"Salvataggio annullato","toast.savePending":"Un salvataggio è già in attesa di conferma","toast.saveUnavailable":"Salvataggio di file non disponibile in questa vista","toast.download":"Download avviato","save.prompt":"Nome del file:",
+"toast.pdfFail":"Impossibile generare il PDF",
 "toast.opened":"Progetto aperto","toast.invalid":"Il file non è un progetto valido di Podium","toast.resumed":"Ripreso il lavoro della sessione precedente",
 "toast.presetsReset":"Preset originali ripristinati","toast.presetUpdated":"Preset aggiornato","toast.presetCreated":"Preset creato","toast.presetDeleted":"Preset eliminato",
 "toast.installed":"App installata",
@@ -2191,20 +2194,20 @@ const FAM = {
 };
 const famName = f => t("fam."+f);
 const INST = {
-  picc:{f:"fl",w:.75,d:.95}, fl:{f:"fl",w:.75,d:.95},
-  ob:{f:"dr",w:.75,d:.95}, ci:{f:"dr",w:.75,d:.95}, fg:{f:"dr",w:.8,d:1.05}, cfg:{f:"dr",w:.85,d:1.15},
-  clEb:{f:"cl",w:.75,d:.95}, cl1:{f:"cl",w:.75,d:.95}, cl2:{f:"cl",w:.75,d:.95}, cl3:{f:"cl",w:.75,d:.95},
-  clA:{f:"cl",w:.75,d:1}, clB:{f:"cl",w:.8,d:1.05}, clCb:{f:"cl",w:.85,d:1.15},
-  saxS:{f:"sx",w:.75,d:.95}, saxA:{f:"sx",w:.75,d:1}, saxT:{f:"sx",w:.8,d:1}, saxBar:{f:"sx",w:.85,d:1.1},
-  cr:{f:"hn",w:.85,d:1.05},
-  cntSop:{f:"hb",w:.75,d:1}, cnt:{f:"hb",w:.75,d:1}, cntR:{f:"hb",w:.75,d:1}, tr:{f:"hb",w:.75,d:1}, flic:{f:"hb",w:.75,d:1},
-  flcA:{f:"mb",w:.8,d:1.05}, flcT:{f:"mb",w:.8,d:1.05}, flcBar:{f:"mb",w:.85,d:1.1}, euph:{f:"mb",w:.85,d:1.1},
-  tbn:{f:"lb",w:.8,d:1.35}, tbnB:{f:"lb",w:.85,d:1.35}, tuba:{f:"lb",w:1,d:1.2},
-  cb:{f:"ks",w:1,d:1.3}, arpa:{f:"ks",w:1.2,d:1.4,s:"harp"}, pf:{f:"ks",w:1.6,d:2,s:"piano"},
-  timp:{f:"pc",w:2.8,d:1.9,s:"timp"}, gc:{f:"pc",w:1.4,d:1.3,s:"bass"}, rull:{f:"pc",w:1,d:1.1,s:"snare"},
-  piatti:{f:"pc",w:1.2,d:1,s:"cym"}, tam:{f:"pc",w:1.3,d:1,s:"gong"}, batt:{f:"pc",w:2,d:1.9,s:"kit"},
-  acc:{f:"pc",w:1.4,d:1,s:"table"}, xil:{f:"pc",w:1.9,d:1.1,s:"mallet"}, mar:{f:"pc",w:2.7,d:1.4,s:"mallet"},
-  vib:{f:"pc",w:1.7,d:1.1,s:"mallet"}, glock:{f:"pc",w:1.1,d:.9,s:"mallet"}, camp:{f:"pc",w:1.6,d:.9,s:"chimes"}
+  picc:{f:"fl",w:.65,d:.85}, fl:{f:"fl",w:.65,d:.85},
+  ob:{f:"dr",w:.65,d:.85}, ci:{f:"dr",w:.65,d:.85}, fg:{f:"dr",w:.7,d:.95}, cfg:{f:"dr",w:.75,d:1.05},
+  clEb:{f:"cl",w:.65,d:.85}, cl1:{f:"cl",w:.65,d:.85}, cl2:{f:"cl",w:.65,d:.85}, cl3:{f:"cl",w:.65,d:.85},
+  clA:{f:"cl",w:.65,d:.9}, clB:{f:"cl",w:.7,d:.95}, clCb:{f:"cl",w:.75,d:1.05},
+  saxS:{f:"sx",w:.65,d:.85}, saxA:{f:"sx",w:.65,d:.9}, saxT:{f:"sx",w:.7,d:.9}, saxBar:{f:"sx",w:.75,d:1},
+  cr:{f:"hn",w:.75,d:.95},
+  cntSop:{f:"hb",w:.65,d:.9}, cnt:{f:"hb",w:.65,d:.9}, cntR:{f:"hb",w:.65,d:.9}, tr:{f:"hb",w:.65,d:.9}, flic:{f:"hb",w:.65,d:.9},
+  flcA:{f:"mb",w:.7,d:.95}, flcT:{f:"mb",w:.7,d:.95}, flcBar:{f:"mb",w:.75,d:1}, euph:{f:"mb",w:.75,d:1},
+  tbn:{f:"lb",w:.7,d:1.25}, tbnB:{f:"lb",w:.75,d:1.25}, tuba:{f:"lb",w:.9,d:1.1},
+  cb:{f:"ks",w:.9,d:1.2}, arpa:{f:"ks",w:1.1,d:1.3,s:"harp"}, pf:{f:"ks",w:1.5,d:1.9,s:"piano"},
+  timp:{f:"pc",w:2.7,d:1.8,s:"timp"}, gc:{f:"pc",w:1.3,d:1.2,s:"bass"}, rull:{f:"pc",w:.9,d:1,s:"snare"},
+  piatti:{f:"pc",w:1.1,d:.9,s:"cym"}, tam:{f:"pc",w:1.2,d:.9,s:"gong"}, batt:{f:"pc",w:1.9,d:1.8,s:"kit"},
+  acc:{f:"pc",w:1.3,d:.9,s:"table"}, xil:{f:"pc",w:1.8,d:1,s:"mallet"}, mar:{f:"pc",w:2.6,d:1.3,s:"mallet"},
+  vib:{f:"pc",w:1.6,d:1,s:"mallet"}, glock:{f:"pc",w:1,d:.8,s:"mallet"}, camp:{f:"pc",w:1.5,d:.8,s:"chimes"}
 };
 const KEYS = Object.keys(INST);
 const NONPERC = KEYS.filter(k=>INST[k].f!=="pc");
@@ -2213,14 +2216,14 @@ const instAbbr = k => t("ab."+k);
 const C = o => Object.assign(Object.fromEntries(KEYS.map(k=>[k,0])), o);
 
 const DEFAULT_FORMATIONS = {
-  symphonic:{lay:"concentric", c:C({picc:1,fl:5,ob:2,ci:1,fg:2,cfg:1,clEb:1,cl1:5,cl2:5,cl3:5,clA:1,clB:2,clCb:1,saxA:2,saxT:1,saxBar:1,cr:4,tr:4,cnt:2,tbn:3,tbnB:1,euph:2,tuba:3,cb:1,arpa:1,pf:1,timp:1,gc:1,rull:1,piatti:1,acc:1,xil:1,mar:1,vib:1,glock:1,camp:1})},
-  windEnsemble:{lay:"fennell", c:C({picc:1,fl:2,ob:2,ci:1,fg:2,cfg:1,clEb:1,cl1:3,cl2:2,cl3:2,clA:1,clB:1,clCb:1,saxA:2,saxT:1,saxBar:1,cr:4,tr:3,cnt:2,tbn:2,tbnB:1,euph:1,tuba:1,cb:1,arpa:1,pf:1,timp:1,gc:1,rull:1,piatti:1,acc:1,xil:1,vib:1,glock:1})},
-  italianBand:{lay:"italian", c:C({picc:1,fl:3,ob:2,fg:1,clEb:2,cl1:6,cl2:5,cl3:4,clB:1,saxS:1,saxA:2,saxT:1,saxBar:1,cr:3,tr:3,flic:3,flcA:2,flcT:2,flcBar:2,tbn:3,tuba:3,timp:1,gc:1,rull:1,piatti:1,acc:1,glock:1})},
-  youthBand:{lay:"concentric", c:C({fl:4,ob:1,fg:1,cl1:3,cl2:3,cl3:2,clB:1,saxA:2,saxT:1,saxBar:1,cr:2,tr:4,tbn:3,euph:1,tuba:1,timp:1,gc:1,rull:1,piatti:1,glock:1,xil:1})},
-  harmonie:{lay:"chamber", c:C({ob:2,cl1:1,cl2:1,fg:2,cfg:1,cr:2})},
-  brassPerc:{lay:"sectors", c:C({cr:4,tr:4,tbn:3,tbnB:1,euph:1,tuba:1,timp:1,gc:1,rull:1,piatti:1,acc:1})},
-  brassBand:{lay:"brassBand", c:C({cntSop:1,cnt:4,cntR:5,flic:1,flcA:3,flcBar:2,euph:2,tbn:2,tbnB:1,tuba:4,timp:1,gc:1,rull:1,glock:1})},
-  fanfare:{lay:"sectors", c:C({saxS:1,saxA:2,saxT:2,saxBar:1,flic:6,tr:4,cr:3,tbn:3,euph:2,tuba:3,timp:1,gc:1,rull:1,piatti:1,acc:1})}
+  symphonic:{lay:"concentric", stage:"s4", c:C({picc:1,fl:5,ob:2,ci:1,fg:2,cfg:1,clEb:1,cl1:5,cl2:5,cl3:5,clA:1,clB:2,clCb:1,saxA:2,saxT:1,saxBar:1,cr:4,tr:4,cnt:2,tbn:3,tbnB:1,euph:2,tuba:3,cb:1,arpa:1,pf:1,timp:1,gc:1,rull:1,piatti:1,acc:1,xil:1,mar:1,vib:1,glock:1,camp:1})},
+  windEnsemble:{lay:"fennell", stage:"s4", c:C({picc:1,fl:2,ob:2,ci:1,fg:2,cfg:1,clEb:1,cl1:3,cl2:2,cl3:2,clA:1,clB:1,clCb:1,saxA:2,saxT:1,saxBar:1,cr:4,tr:3,cnt:2,tbn:2,tbnB:1,euph:1,tuba:1,cb:1,arpa:1,pf:1,timp:1,gc:1,rull:1,piatti:1,acc:1,xil:1,vib:1,glock:1})},
+  italianBand:{lay:"italian", stage:"s4", c:C({picc:1,fl:3,ob:2,fg:1,clEb:2,cl1:6,cl2:5,cl3:4,clB:1,saxS:1,saxA:2,saxT:1,saxBar:1,cr:3,tr:3,flic:3,flcA:2,flcT:2,flcBar:2,tbn:3,tuba:3,timp:1,gc:1,rull:1,piatti:1,acc:1,glock:1})},
+  youthBand:{lay:"concentric", stage:"s3", c:C({fl:4,ob:1,fg:1,cl1:3,cl2:3,cl3:2,clB:1,saxA:2,saxT:1,saxBar:1,cr:2,tr:4,tbn:3,euph:1,tuba:1,timp:1,gc:1,rull:1,piatti:1,glock:1,xil:1})},
+  harmonie:{lay:"chamber", stage:"s1", c:C({ob:2,cl1:1,cl2:1,fg:2,cfg:1,cr:2})},
+  brassPerc:{lay:"sectors", stage:"s2", c:C({cr:4,tr:4,tbn:3,tbnB:1,euph:1,tuba:1,timp:1,gc:1,rull:1,piatti:1,acc:1})},
+  brassBand:{lay:"brassBand", stage:"s3", c:C({cntSop:1,cnt:4,cntR:5,flic:1,flcA:3,flcBar:2,euph:2,tbn:2,tbnB:1,tuba:4,timp:1,gc:1,rull:1,glock:1})},
+  fanfare:{lay:"sectors", stage:"s3", c:C({saxS:1,saxA:2,saxT:2,saxBar:1,flic:6,tr:4,cr:3,tbn:3,euph:2,tuba:3,timp:1,gc:1,rull:1,piatti:1,acc:1})}
 };
 const DEFAULT_LAYOUTS = {
   concentric:{kind:"arc", bands:[["picc","fl","ob","ci","clEb","cl1"],["fg","cfg","cl2","cl3","saxS","saxA"],["pf","arpa","clA","clB","clCb","cr","saxT","saxBar"],["cntSop","cnt","cntR","tr","flic","flcA","flcT","flcBar","euph","tuba","cb","tbnB","tbn"]]},
@@ -2263,12 +2266,17 @@ const sName = S=> S.n || (DEFAULT_STAGES.some(x=>x.id===S.id) ? t("stage."+S.id)
 const curFormName = ()=> !state.formationId ? t("form.empty") : state.formationId==="custom" || !FORMATIONS[state.formationId] ? t("form.custom") : fName(state.formationId, FORMATIONS[state.formationId]);
 const getLayout = ()=> LAYOUTS[state.layoutId] || LAYOUTS[Object.keys(LAYOUTS)[0]];
 const getLayoutId = ()=> LAYOUTS[state.layoutId] ? state.layoutId : Object.keys(LAYOUTS)[0];
+const curStageMatch = ()=> STAGES.find(x=>x.w===state.stage.w && x.d===state.stage.d);
+const curStageId = ()=> (curStageMatch() || STAGES[0] || {}).id || "";
 
 function normFormation(F, id){
   if(!F || typeof F.c!=="object") return null;
   const builtin = !!DEFAULT_FORMATIONS[id];
   const c = Object.fromEntries(KEYS.map(k=>[k, clamp(Math.round(+F.c[k]||0),0,40)]));
   const out = {lay: MIG_LAY[F.lay] || String(F.lay||""), c};
+  const defStage = DEFAULT_FORMATIONS[id] && DEFAULT_FORMATIONS[id].stage;
+  const st = (typeof F.stage==="string" && F.stage.trim()) ? F.stage.trim() : defStage;
+  if(st) out.stage = st;
   if(typeof F.n==="string" && F.n.trim()) out.n = F.n.trim().slice(0,80);
   if(typeof F.d==="string") out.d = F.d.slice(0,400);
   const parts = normParts(F.p); if(parts.length) out.p = parts;
@@ -2276,19 +2284,47 @@ function normFormation(F, id){
   return out;
 }
 /* Position parts saved with an ensemble, by instrument and stand number:
-   np = instrument without musician, r = riser height in cm, st = own/none stand, g = shared-stand group. */
+   np = instrument without musician, r = riser height in cm, rg = riser group, st = own/none stand, g = shared-stand group. */
 function normParts(p){
   if(!Array.isArray(p)) return [];
   return p.filter(e=>e && INST[e.k]).slice(0,600).map(e=>{
     const o = {k:e.k, n:clamp(Math.round(+e.n||1),1,99)}, r = Math.round(+e.r||0);
     if(e.np) o.np = 1;
-    if(r>0) o.r = Math.min(r,200);
+    if(r>0){ o.r = Math.min(r,200); if(e.rg!=null && String(e.rg)) o.rg = String(e.rg).slice(0,12); if(e.rs===0||e.rs===1) o.rs = e.rs; }
     if(e.st==="own"||e.st==="none") o.st = e.st;
     if(e.g!=null && String(e.g)) o.g = String(e.g).slice(0,12);
     return o;
   }).filter(o=>Object.keys(o).length>2);
 }
+function normLayoutSnap(s){
+  if(!s || typeof s!=="object" || !Array.isArray(s.musicians)) return null;
+  const st = s.stage && typeof s.stage.w==="number" && typeof s.stage.d==="number" ? {w:clamp(s.stage.w,4,60), d:clamp(s.stage.d,3,40)} : {w:18,d:11};
+  const pod = s.podium && typeof s.podium.x==="number" && typeof s.podium.y==="number" ? {x:r2(s.podium.x), y:r2(s.podium.y)} : {x:r2(st.w/2), y:r2(st.d-1.2)};
+  const ms = s.musicians.filter(m=>m && INST[m.key] && typeof m.x==="number" && typeof m.y==="number").map(m=>{
+    const o = {id:String(m.id||uid()), key:m.key, num:clamp(Math.round(+m.num||1),1,99), x:r2(m.x), y:r2(m.y), rot:r2(+m.rot||0), arc:m.arc?String(m.arc):null};
+    if(m.face) o.face = true;
+    if(m.dr) o.dr = r2(+m.dr);
+    return o;
+  });
+  const arcs = Array.isArray(s.arcs) ? s.arcs.filter(a=>a && a.id).map(a=>clone(a)) : [];
+  return {stage:st, podium:pod, arcs, musicians:ms};
+}
+function captureLayoutSnap(){
+  return normLayoutSnap({stage:state.stage, podium:state.podium, arcs:state.arcs, musicians:state.musicians});
+}
 function normLayout(L, id){
+  if(L && L.kind==="custom"){
+    const sn = normLayoutSnap(L.snap);
+    if(!sn) return null;
+    const out = {kind:"custom", snap:sn};
+    if(typeof L.n==="string" && L.n.trim()) out.n = L.n.trim().slice(0,80);
+    if(typeof L.d==="string") out.d = L.d.slice(0,800);
+    const use = L.use!=null ? L.use : L.uso;
+    if(typeof use==="string") out.use = use.slice(0,300);
+    if(Array.isArray(L.refs)) out.refs = L.refs.map(String).filter(Boolean).slice(0,20);
+    if(!out.n) out.n = t("misc.untitled");
+    return out;
+  }
   if(!L || !KINDS.includes(L.kind)) return null;
   const builtin = !!DEFAULT_LAYOUTS[id];
   const ok = k=>NONPERC.includes(k);
@@ -2368,14 +2404,16 @@ let state = {
   formationId:"",
   counts:C({}),
   layoutId:"concentric",
+  layoutCustom:false,
   podium:{x:9,y:9.8},
-  arcs:[], musicians:[], sizes:{}
+  arcs:[], musicians:[], sizes:{},
+  riserCfg:{mw:2, md:1}
 };
 const ui = {
   sel:new Set(), activeArc:null, mode:"select", space:false,
   showArcs:true, showGrid:true, snapGrid:false, snapArcs:true, showLabels:true,
   view:{s:40,tx:0,ty:0}, drag:null, dropArc:null, userView:false,
-  tab:"formation", showAll:false, dirty:false, analysis:null, edit:null, confirmReset:null,
+  tab:"formation", showAll:false, dirty:false, analysis:null, edit:null, confirmReset:null, confirmDel:null,
   matExport:(()=>{ try{ return localStorage.getItem("stageplan-mat-export")!=="0"; }catch(e){ return true; } })(), lastProject:null
 };
 const inst = k => Object.assign({}, INST[k], state.sizes[k]||{});
@@ -2470,6 +2508,40 @@ function placePerc(list,block,frac=1){
 }
 function generate(parts){
   const L = getLayout(), P = state.params;
+  if(L && L.kind==="custom" && L.snap){
+    const sn = L.snap;
+    const dx = state.stage.w/2 - sn.stage.w/2, dy = state.stage.d - sn.stage.d;
+    state.podium = {x:r2(sn.podium.x + dx), y:r2(sn.podium.y + dy)};
+    const arcs = clone(sn.arcs||[]);
+    arcs.forEach(a=>{ if(a.shape==="line"){ a.x=r2(a.x+dx); a.y=r2(a.y+dy); } });
+    const byKey = {};
+    for(const m of sn.musicians){ (byKey[m.key]=byKey[m.key]||[]).push(m); }
+    for(const list of Object.values(byKey)) list.sort((a,b)=>a.num-b.num);
+    const musicians = [], kept = new Set();
+    let extra = 0;
+    for(const k of KEYS){
+      const n = state.counts[k]|0; if(n<=0) continue;
+      const src = byKey[k] || [];
+      for(let i=0;i<n;i++){
+        if(i < src.length){
+          const sm = src[i];
+          const m = {id:sm.id, key:k, num:i+1, x:r2(sm.x+dx), y:r2(sm.y+dy), rot:r2(sm.rot||0), arc:sm.arc||null};
+          if(sm.face) m.face = true;
+          if(sm.dr) m.dr = r2(sm.dr);
+          musicians.push(m); kept.add(m.id);
+        } else {
+          const ex = extra++;
+          const m = {id:uid(), key:k, num:i+1, x:r2(clamp(state.stage.w/2 + ((ex%7)-3)*.9, .8, state.stage.w-.8)), y:r2(clamp(state.podium.y - 2 - Math.floor(ex/7)*1.1, .8, state.stage.d-.8)), rot:0, arc:null};
+          musicians.push(m); kept.add(m.id);
+        }
+      }
+    }
+    arcs.forEach(a=>{ a.members = (a.members||[]).filter(id=>kept.has(id)); });
+    state.arcs = arcs; state.musicians = musicians;
+    applyParts(parts);
+    ui.sel.clear(); ui.activeArc = null; ui.dirty = false;
+    return;
+  }
   state.podium = {x:r2(state.stage.w/2), y:r2(state.stage.d - P.front)};
   const pools = {}, musicians = [];
   for(const k of KEYS){
@@ -2517,11 +2589,15 @@ function generate(parts){
   ui.sel.clear(); ui.activeArc = null; ui.dirty = false;
 }
 function partsOf(ms){
-  const groups = standGroups(), gid = {}; let gi = 0;
+  const groups = standGroups(), gid = {}, rgid = {}; let gi = 0, rgi = 0;
   return ms.map(m=>{
     const e = {k:m.key, n:m.num};
     if(m.np) e.np = 1;
-    if(m.riser>0) e.r = m.riser;
+    if(m.riser>0){
+      e.r = m.riser;
+      if(m.rg) e.rg = rgid[m.rg] || (rgid[m.rg] = String(++rgi));
+      if(typeof m.rst==="boolean") e.rs = m.rst ? 1 : 0;
+    }
     if(m.sg && groups.has(m.sg)) e.g = gid[m.sg] || (gid[m.sg] = String(++gi));
     else if((m.st==="own"||m.st==="none") && m.st!==defaultStand(m)) e.st = m.st;
     return e;
@@ -2529,11 +2605,15 @@ function partsOf(ms){
 }
 function applyParts(parts){
   if(!Array.isArray(parts) || !parts.length) return;
-  const by = new Map(state.musicians.map(m=>[m.key+"#"+m.num, m])), gmap = {};
+  const by = new Map(state.musicians.map(m=>[m.key+"#"+m.num, m])), gmap = {}, rgmap = {};
   for(const e of parts){
     const m = by.get(e.k+"#"+e.n); if(!m) continue;
     if(e.np) m.np = true;
-    if(e.r>0) m.riser = e.r;
+    if(e.r>0){
+      m.riser = e.r;
+      if(e.rg) m.rg = rgmap[e.rg] || (rgmap[e.rg] = uid());
+      if(e.rs===0||e.rs===1) m.rst = !!e.rs;
+    }
     if(e.st) m.st = e.st;
     if(e.g){ m.sg = gmap[e.g] || (gmap[e.g] = uid()); m.st = "own"; }
   }
@@ -2658,7 +2738,10 @@ function arcPath(cx,cy,r,a0,a1){
 const PLAYER_AT = {seat:[0,.29], timp:[0,.3], snare:[0,.27], cym:[0,.27], gong:[0,.27], harp:[-.3,.3], piano:[0,.18]};
 const playerAt = I => { const p = PLAYER_AT[I.s||"seat"] || [0,.25]; return [p[0], -I.d/2+p[1]]; };
 const standAt = I => [I.s==="harp" ? -.32 : 0, I.d/2-.14];
-const standT = (x,y,w) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y-.18}" class="ink-s" stroke-width="1.2"/><line x1="${x-w/2}" y1="${y}" x2="${x+w/2}" y2="${y}" class="ink-s" stroke-width="2.6" stroke-linecap="round"/>`;
+const isPercGroup = list => list.some(m=>INST[m.key].f==="pc");
+const riserStandOn = list => { const ex = list.find(m=>typeof m.rst==="boolean"); return ex ? ex.rst : isPercGroup(list); };
+const isLightRiser = m => !!(m && m.riser>=30 && m.riser<=50 && (typeof m.rst==="boolean" ? m.rst : INST[m.key].f==="pc"));
+const standT = (x,y,w,dark) => { const st = dark ? ' style="stroke:#1A2130"' : ""; return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y-.18}" class="ink-s"${st} stroke-width="1.2"/><line x1="${x-w/2}" y1="${y}" x2="${x+w/2}" y2="${y}" class="ink-s"${st} stroke-width="2.6" stroke-linecap="round"/>`; };
 const toWorldPt = (m,[u,v]) => { const c=Math.cos(rad(m.rot)), s=Math.sin(rad(m.rot)); return [m.x+u*c-v*s, m.y+u*s+v*c]; };
 /* Shared stands: musicians with the same m.sg read from one stand; a group left with a single member falls back to its own stand. */
 function standGroups(){
@@ -2683,9 +2766,64 @@ function tidyStands(){
   const n = {}; state.musicians.forEach(m=>{ if(m.sg) n[m.sg]=(n[m.sg]||0)+1; });
   state.musicians.forEach(m=>{ if(m.sg && n[m.sg]<2) delete m.sg; });
 }
+function riserGroups(){
+  const map = new Map();
+  for(const m of state.musicians){
+    if(!(m.riser>0)) continue;
+    const key = m.rg ? ("g:"+m.rg+":"+m.riser) : (m.arc ? ("a:"+m.arc+":"+m.riser) : ("s:"+m.id));
+    if(!map.has(key)) map.set(key, {h:m.riser, ms:[]});
+    map.get(key).ms.push(m);
+  }
+  return [...map.values()];
+}
+function riserFootprint(m, standsOn){
+  const I = inst(m.key), c = Math.cos(rad(m.rot)), s = Math.sin(rad(m.rot)), hw = I.w/2, hd = I.d/2;
+  const kind = I.s || "seat";
+  let vMax = hd;
+  if(!standsOn && (kind==="seat" || kind==="harp")){
+    vMax = Math.max(-hd + .52, standAt(I)[1] - .26);
+  }
+  return [[-hw,-hd],[hw,-hd],[hw,vMax],[-hw,vMax]].map(([u,v])=>[m.x+u*c-v*s, m.y+u*s+v*c]);
+}
+function riserRect(list){
+  const cfg = state.riserCfg || {mw:2, md:1};
+  const baseW = clamp(+cfg.mw||2, .5, 4), baseD = clamp(+cfg.md||1, .5, 4);
+  const perc = isPercGroup(list);
+  const mw = perc ? baseD : baseW, md = perc ? baseW : baseD;
+  const standsOn = riserStandOn(list);
+  const pad = .06;
+  let ang;
+  if(list.length===1){
+    ang = list[0].rot;
+  } else {
+    const sameArc = list[0].arc && list.every(m=>m.arc===list[0].arc) ? arcById(list[0].arc) : null;
+    if(sameArc && sameArc.shape==="line") ang = sameArc.ang||0;
+    else {
+      let sn=0, cs=0;
+      for(const m of list){ sn+=Math.sin(rad(m.rot)); cs+=Math.cos(rad(m.rot)); }
+      ang = deg(Math.atan2(sn, cs));
+    }
+  }
+  const c = Math.cos(rad(ang)), s = Math.sin(rad(ang));
+  let u0=Infinity, u1=-Infinity, v0=Infinity, v1=-Infinity;
+  for(const m of list){
+    for(const [x,y] of riserFootprint(m, standsOn)){
+      const u = x*c + y*s, v = -x*s + y*c;
+      if(u<u0) u0=u; if(u>u1) u1=u;
+      if(v<v0) v0=v; if(v>v1) v1=v;
+    }
+  }
+  const rawW = (u1-u0) + 2*pad, rawD = (v1-v0);
+  const cols = Math.max(1, Math.ceil(Math.max(.01, rawW - .08) / mw));
+  const rows = Math.max(1, Math.ceil(Math.max(.01, rawD - .18) / md));
+  const w = r2(cols * mw), d = r2(rows * md);
+  const cu = (u0+u1)/2;
+  const cv = standsOn ? (v0+v1)/2 : (v1 + .04 - d/2);
+  return {cx:cu*c - cv*s, cy:cu*s + cv*c, w, d, ang, cols, rows, mods:cols*rows};
+}
 function shapeSVG(m, stand){
   const I = inst(m.key), col = FAM[I.f].c, w=I.w, d=I.d, hw=w/2, hd=d/2, kind = I.s||"seat";
-  let s = `<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" rx=".06" fill="${col}" fill-opacity=".11" stroke="${col}" stroke-width="1.2"/>`;
+  let s = `<rect x="${-hw}" y="${-hd}" width="${w}" height="${d}" fill="transparent" stroke="none"/>`;
   /* instrument */
   switch(kind){
     case "timp": {
@@ -2716,7 +2854,7 @@ function shapeSVG(m, stand){
     if(m.key==="tbn"||m.key==="tbnB") s += `<line x1=".12" y1="${-hd+.45}" x2=".12" y2="${hd-.02}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 2"/>`;
   }
   /* stand */
-  if(stand==="own"){ const [sx,sy] = standAt(I); s += standT(sx,sy,.48); }
+  if(stand==="own"){ const [sx,sy] = standAt(I); s += standT(sx,sy,.48,isLightRiser(m)); }
   return s;
 }
 function stageSVG(){
@@ -2739,7 +2877,14 @@ function stageSVG(){
   out.push(`<text x=".25" y="${D+.5}" font-size=".26" class="st-dim">${esc(t("plan.left"))}</text><text x="${W-.25}" y="${D+.5}" text-anchor="end" font-size=".26" class="st-dim">${esc(t("plan.right"))}</text>`);
   return out.join("");
 }
-const arcTag = i => t("arc.tag",{n:i+1});
+const arcTag = i => {
+  const a = state.arcs[i];
+  if(!a) return "";
+  const isL = a.shape==="line";
+  let n = 0;
+  for(let j=0;j<=i;j++) if((state.arcs[j].shape==="line")===isL) n++;
+  return t(isL ? "line.tag" : "arc.tag", {n});
+};
 function arcsSVG(forExport, part){
   if(!ui.showArcs) return "";
   const out=[], tags=[];
@@ -2760,20 +2905,49 @@ function podiumSVG(){
   const p = state.podium;
   return `<g data-pod="1" style="cursor:move"><rect x="${p.x-.5}" y="${p.y-.45}" width="1" height=".9" rx=".05" class="pod-r"/><circle cx="${p.x}" cy="${p.y+.1}" r=".17" class="ink-f"/><line x1="${p.x-.25}" y1="${p.y-.28}" x2="${p.x+.25}" y2="${p.y-.28}" class="ink-s" stroke-width="2.4" stroke-linecap="round"/><text x="${p.x}" y="${p.y+.75}" text-anchor="middle" font-size=".24" class="pod-t">${esc(t("plan.conductor"))}</text></g>`;
 }
+function riserStyle(h){
+  const stops = [
+    {h:0,   f:[46,160,67],   fo:.08, s:[34,115,50],  so:.45},
+    {h:20,  f:[46,160,67],   fo:.34, s:[28,118,46],  so:.85},
+    {h:40,  f:[255,255,255], fo:.68, s:[90,96,108],  so:.85},
+    {h:60,  f:[217,56,41],   fo:.38, s:[168,34,24],  so:.88},
+    {h:100, f:[143,21,21],   fo:.56, s:[110,14,14],  so:.95}
+  ];
+  const v = clamp(h, 0, 100);
+  let a = stops[0], b = stops[stops.length-1];
+  for(let i=0;i<stops.length-1;i++){
+    if(v>=stops[i].h && v<=stops[i+1].h){ a=stops[i]; b=stops[i+1]; break; }
+  }
+  const t = b.h===a.h ? 0 : (v-a.h)/(b.h-a.h);
+  const mix = (x,y)=>Math.round(x+(y-x)*t);
+  const fr=mix(a.f[0],b.f[0]), fg=mix(a.f[1],b.f[1]), fb=mix(a.f[2],b.f[2]);
+  const sr=mix(a.s[0],b.s[0]), sg=mix(a.s[1],b.s[1]), sb=mix(a.s[2],b.s[2]);
+  const fo=(a.fo+(b.fo-a.fo)*t).toFixed(2), so=(a.so+(b.so-a.so)*t).toFixed(2);
+  return {
+    rect:`fill:rgb(${fr},${fg},${fb});fill-opacity:${fo};stroke:rgb(${sr},${sg},${sb});stroke-opacity:${so}`,
+    seam:`stroke:rgb(${sr},${sg},${sb});stroke-opacity:.8`
+  };
+}
 function musiciansSVG(forExport){
   const A = ui.analysis || {ovl:new Set(),out:new Set()};
   const risers=[], g=[], tops=[], labels=[];
   const actA = !forExport && ui.showArcs && ui.activeArc;
   const groups = standGroups();
+  for(const rg of riserGroups()){
+    const R = riserRect(rg.ms), st = riserStyle(rg.h);
+    const dim = actA && !rg.ms.some(m=>m.arc===ui.activeArc);
+    const c = Math.cos(rad(R.ang)), s = Math.sin(rad(R.ang));
+    const lx = R.w/2 - .22, ly = -R.d/2 + .16;
+    const tx = R.cx + lx*c - ly*s, ty = R.cy + lx*s + ly*c;
+    let modLines = "";
+    for(let i=1;i<R.cols;i++){ const x=(-R.w/2 + i*R.w/R.cols).toFixed(3); modLines += `<line x1="${x}" y1="${(-R.d/2).toFixed(3)}" x2="${x}" y2="${(R.d/2).toFixed(3)}" style="${st.seam}" stroke-width="1.4" stroke-dasharray="5 4"/>`; }
+    for(let j=1;j<R.rows;j++){ const y=(-R.d/2 + j*R.d/R.rows).toFixed(3); modLines += `<line x1="${(-R.w/2).toFixed(3)}" y1="${y}" x2="${(R.w/2).toFixed(3)}" y2="${y}" style="${st.seam}" stroke-width="1.4" stroke-dasharray="5 4"/>`; }
+    risers.push(`<g transform="translate(${R.cx.toFixed(3)} ${R.cy.toFixed(3)}) rotate(${R.ang.toFixed(1)})"${dim?' opacity=".22"':""}><rect x="${(-R.w/2).toFixed(3)}" y="${(-R.d/2).toFixed(3)}" width="${R.w.toFixed(3)}" height="${R.d.toFixed(3)}" rx=".1" class="riser" style="${st.rect}"/>${modLines}</g>`);
+    tops.push(`<text x="${tx.toFixed(3)}" y="${ty.toFixed(3)}" text-anchor="middle" dominant-baseline="central" font-size=".16" stroke-width=".045" class="riser-t"${dim?' opacity=".3"':""} pointer-events="none">+${esc(rg.h)}</text>`);
+  }
   for(const m of state.musicians){
     const I = inst(m.key), sel = !forExport && ui.sel.has(m.id);
     const inArc = actA && m.arc===ui.activeArc, dim = actA && !inArc;
-    if(m.riser>0){
-      /* risers go below every seat so that neighbouring outlines never hide a musician */
-      const pad=.07, [tx,ty] = toWorldPt(m,[I.w/2-.12, -I.d/2+.12]);
-      risers.push(`<rect x="${-I.w/2-pad}" y="${-I.d/2-pad}" width="${I.w+2*pad}" height="${I.d+2*pad}" rx=".12" class="riser" transform="translate(${m.x} ${m.y}) rotate(${m.rot})"${dim?' opacity=".22"':""}/>`);
-      tops.push(`<text x="${tx.toFixed(3)}" y="${ty.toFixed(3)}" text-anchor="middle" dominant-baseline="central" font-size=".13" stroke-width=".04" class="riser-t"${dim?' opacity=".3"':""} pointer-events="none">+${esc(m.riser)}</text>`);
-    }
     let extra="";
     if(inArc) extra += `<rect x="${-I.w/2-.05}" y="${-I.d/2-.05}" width="${I.w+.1}" height="${I.d+.1}" rx=".09" class="arcm-o"/>`;
     if(!forExport && A.ovl.has(m.id)) extra += `<rect x="${-I.w/2-.03}" y="${-I.d/2-.03}" width="${I.w+.06}" height="${I.d+.06}" rx=".08" class="ovl-o"/>`;
@@ -2787,8 +2961,8 @@ function musiciansSVG(forExport){
     }
   }
   for(const list of groups.values()){
-    const p = sharedStandAt(list), dim = actA && !list.some(m=>m.arc===ui.activeArc);
-    tops.push(`<g transform="translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) rotate(${p.rot.toFixed(1)})"${dim?' opacity=".22"':""} pointer-events="none">${standT(0,0,.6)}</g>`);
+    const p = sharedStandAt(list), dim = actA && !list.some(m=>m.arc===ui.activeArc), dark = list.some(m=>isLightRiser(m));
+    tops.push(`<g transform="translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) rotate(${p.rot.toFixed(1)})"${dim?' opacity=".22"':""} pointer-events="none">${standT(0,0,.6,dark)}</g>`);
   }
   return risers.join("") + g.join("") + tops.join("") + labels.join("");
 }
@@ -3065,7 +3239,7 @@ function endDrag(e){
   const d = ui.drag; if(!d) return;
   if(d.type==="pinch"){ if(ptrs.size<2) ui.drag=null; return; }
   ui.drag=null; cv.classList.remove("panning");
-  if(d.type==="mrot"){ if(d.moved) commit(); return; }
+  if(d.type==="mrot"){ if(d.moved){ state.layoutCustom=true; commit(); } return; }
   if(d.type==="move"){
     if(d.moved){
       if(ui.snapArcs && !d.alt && !(e&&e.altKey)){
@@ -3073,12 +3247,12 @@ function endDrag(e){
         d.orig.forEach((_,id)=>{ const m=map.get(id); if(!m) return; const a=nearestArc(m.x,m.y); if(a){ if(!groups.has(a)) groups.set(a,[]); groups.get(a).push(m); } });
         groups.forEach((ms,a)=>attachToArc(a,ms));
       }
-      ui.dropArc=null; commit();
+      ui.dropArc=null; state.layoutCustom=true; commit();
     } else if(d.clickSelect){ ui.sel.clear(); ui.sel.add(d.grab); renderSel(); requestRender(); }
     return;
   }
   if(d.type==="marquee"){ if(!d.moved && !d.base.size){ ui.activeArc=null; renderArcs(); } renderSel(); requestRender(); return; }
-  if((d.type==="arc"||d.type==="arcbody"||d.type==="pod") && d.moved){ commit(); return; }
+  if((d.type==="arc"||d.type==="arcbody"||d.type==="pod") && d.moved){ state.layoutCustom=true; commit(); return; }
   requestRender();
 }
 cv.addEventListener("pointerup",endDrag);
@@ -3096,13 +3270,13 @@ function renumber(){
 function delSel(){
   const s=selected(); if(!s.length) return;
   s.forEach(detach); const ids=new Set(s.map(m=>m.id));
-  state.musicians=state.musicians.filter(m=>!ids.has(m.id)); ui.sel.clear(); tidyStands(); layoutAllArcs(); syncCounts(); renumber(); commit();
+  state.musicians=state.musicians.filter(m=>!ids.has(m.id)); ui.sel.clear(); tidyStands(); layoutAllArcs(); syncCounts(); renumber(); state.layoutCustom=true; commit();
   toast(tp("toast.deleted", s.length));
 }
 function dupSel(){
-  const s=selected(); if(!s.length) return; const nw=[], sg={};
-  s.forEach(m=>{ const c={...m,id:uid(),x:r2(m.x+.4),y:r2(m.y+.4),arc:null,dr:0,num:countOnStage(m.key)+1+nw.filter(q=>q.key===m.key).length}; if(m.sg) c.sg = sg[m.sg] = sg[m.sg]||uid(); nw.push(c); });
-  state.musicians.push(...nw); tidyStands(); ui.sel=new Set(nw.map(m=>m.id)); syncCounts(); commit();
+  const s=selected(); if(!s.length) return; const nw=[], sg={}, rg={};
+  s.forEach(m=>{ const c={...m,id:uid(),x:r2(m.x+.4),y:r2(m.y+.4),arc:null,dr:0,num:countOnStage(m.key)+1+nw.filter(q=>q.key===m.key).length}; if(m.sg) c.sg = sg[m.sg] = sg[m.sg]||uid(); if(m.rg) c.rg = rg[m.rg] = rg[m.rg]||uid(); nw.push(c); });
+  state.musicians.push(...nw); tidyStands(); ui.sel=new Set(nw.map(m=>m.id)); syncCounts(); state.layoutCustom=true; commit();
 }
 function setPlayer(off){ const s=selected(); if(!s.length) return; s.forEach(m=>{ if(off) m.np=true; else delete m.np; }); commit(); }
 function setStand(mode){
@@ -3113,42 +3287,70 @@ function setStand(mode){
   }
   s.forEach(m=>{ delete m.sg; m.st=mode; }); tidyStands(); commit();
 }
-/* Riser height in cm; 0 removes the riser. */
+/* Riser height in cm; 0 removes the riser. Multi-selection or a whole row shares one unified riser group. */
 function setRiser(ms, v){
   if(!ms.length) return; v = Math.round(clamp(v,0,200));
-  ms.forEach(m=>{ if(v) m.riser=v; else delete m.riser; }); commit();
+  const rg = (v && ms.length>1) ? uid() : null;
+  ms.forEach(m=>{
+    if(v){ m.riser=v; if(rg) m.rg=rg; else delete m.rg; }
+    else { delete m.riser; delete m.rg; delete m.rst; }
+  });
+  commit();
 }
-function rotSel(dg){ const s=selected(); if(!s.length) return; s.forEach(m=>setRot(m, m.rot+dg)); commit(); }
+function setRiserStand(ms, on){
+  const active = ms.filter(m=>m.riser>0);
+  if(!active.length) return;
+  const rgs = new Set(active.map(m=>m.rg).filter(Boolean));
+  const targets = new Set(active);
+  if(rgs.size) state.musicians.forEach(m=>{ if(m.rg && rgs.has(m.rg)) targets.add(m); });
+  targets.forEach(m=>{ m.rst = !!on; });
+  commit();
+}
+function rotSel(dg){ const s=selected(); if(!s.length) return; s.forEach(m=>setRot(m, m.rot+dg)); state.layoutCustom=true; commit(); }
 function toggleFace(){
   const s=selected(); if(!s.length) return;
   const all = s.every(m=>m.face);
   s.forEach(m=>{ m.face = !all; m.dr = 0; if(!m.face){ const b=baseRot(m); if(b!=null) m.rot=r2(b); } });
-  applyFacing(); commit();
+  applyFacing(); state.layoutCustom=true; commit();
   toast(t(all ? "toast.faceOff" : "toast.faceOn"));
 }
-function nudge(dx,dy){ const s=selected(); if(!s.length) return; s.forEach(m=>{ detach(m); m.x=r2(m.x+dx); m.y=r2(m.y+dy); }); commit(); }
+function nudge(dx,dy){
+  const s=selected();
+  if(!s.length){
+    const a = ui.activeArc && arcById(ui.activeArc);
+    if(!a) return;
+    if(a.shape==="line"){ a.x=r2(a.x+dx); a.y=r2(a.y+dy); }
+    else {
+      if(dy) a.r = r2(clamp(a.r - dy, .6, 40));
+      if(dx){ const da = r2(dx * 5); a.a0 = r2(a.a0 + da); a.a1 = r2(a.a1 + da); }
+    }
+    layoutArc(a); state.layoutCustom=true; commit(); return;
+  }
+  s.forEach(m=>{ detach(m); m.x=r2(m.x+dx); m.y=r2(m.y+dy); });
+  state.layoutCustom=true; commit();
+}
 function alignSel(mode){
   const s=selected(); if(s.length<2) return;
   const xs=s.map(m=>m.x), ys=s.map(m=>m.y);
   const v = {l:Math.min(...xs), r:Math.max(...xs), c:(Math.min(...xs)+Math.max(...xs))/2, t:Math.min(...ys), b:Math.max(...ys), m:(Math.min(...ys)+Math.max(...ys))/2}[mode];
   s.forEach(m=>{ detach(m); if("lrc".includes(mode)) m.x=r2(v); else m.y=r2(v); });
-  commit();
+  state.layoutCustom=true; commit();
 }
 function distSel(axis){
   const s=selected(); if(s.length<3) return;
   s.sort((a,b)=>a[axis]-b[axis]); const a0=s[0][axis], a1=s[s.length-1][axis];
-  s.forEach((m,i)=>{ detach(m); m[axis]=r2(a0+(a1-a0)*i/(s.length-1)); }); commit();
+  s.forEach((m,i)=>{ detach(m); m[axis]=r2(a0+(a1-a0)*i/(s.length-1)); }); state.layoutCustom=true; commit();
 }
 function addInst(key){
   const n = {id:uid(),key,num:countOnStage(key)+1,x:r2(state.stage.w/2),y:r2(Math.max(1,state.podium.y-2.2)),rot:0,arc:null};
-  state.musicians.push(n); ui.sel=new Set([n.id]); syncCounts(); commit(); toast(t("toast.added",{name:instName(key)}));
+  state.musicians.push(n); ui.sel=new Set([n.id]); syncCounts(); state.layoutCustom=true; commit(); toast(t("toast.added",{name:instName(key)}));
 }
 function newArc(){
   const rmax = state.arcs.reduce((m,a)=>Math.max(m,a.shape==="line"?0:a.r),0);
   const a = {id:uid(), r:r2(rmax? rmax+1.15 : state.params.r0), a0:-60, a1:60, off:0, members:[]};
   state.arcs.push(a); ui.activeArc=a.id;
   const s = selected(); if(s.length) attachToArc(a,s);
-  commit(); toast(t(s.length ? "toast.newArcSel" : "toast.newArc"));
+  state.layoutCustom=true; commit(); toast(t(s.length ? "toast.newArcSel" : "toast.newArc"));
 }
 function newLine(){
   const s=selected(); let x=state.podium.x, y=Math.max(1,state.podium.y-3), len=4;
@@ -3156,12 +3358,12 @@ function newLine(){
   const a={id:uid(), shape:"line", x:r2(x), y:r2(y), ang:0, len:r2(Math.max(1,len)), r:3, a0:-30, a1:30, off:0, members:[]};
   state.arcs.push(a); ui.activeArc=a.id;
   if(s.length) attachToArc(a,s);
-  commit(); toast(t(s.length ? "toast.newLineSel" : "toast.newLine"));
+  state.layoutCustom=true; commit(); toast(t(s.length ? "toast.newLineSel" : "toast.newLine"));
 }
 function deleteArc(id){
   const a=arcById(id); if(!a) return; const map=mmap();
   a.members.forEach(mid=>{ const m=map.get(mid); if(m){ m.arc=null; m.dr=0; } });
-  state.arcs=state.arcs.filter(x=>x.id!==id); if(ui.activeArc===id) ui.activeArc=null; commit();
+  state.arcs=state.arcs.filter(x=>x.id!==id); if(ui.activeArc===id) ui.activeArc=null; state.layoutCustom=true; commit();
 }
 /* Moves the arc centre away from the conductor while keeping the apex and the arc length fixed. */
 function setFlatten(a, off){
@@ -3189,7 +3391,7 @@ function toArc(a){
 /* ============================== HISTORY & PERSISTENCE ============================== */
 const hist={stack:[],i:-1};
 const STORE="stageplan-project-v2", OLD_STORE="pianta-banda-v1";
-function snap(){ return JSON.stringify({v:2,stage:state.stage,params:state.params,formationId:state.formationId,counts:state.counts,layoutId:state.layoutId,podium:state.podium,arcs:state.arcs,musicians:state.musicians,sizes:state.sizes}); }
+function snap(){ return JSON.stringify({v:2,stage:state.stage,params:state.params,formationId:state.formationId,counts:state.counts,layoutId:state.layoutId,layoutCustom:!!state.layoutCustom,podium:state.podium,arcs:state.arcs,musicians:state.musicians,sizes:state.sizes,riserCfg:state.riserCfg}); }
 function commit(){
   applyFacing();
   const s=snap();
@@ -3198,9 +3400,16 @@ function commit(){
 }
 function restore(s){
   const o = JSON.parse(s);
-  Object.assign(state,{stage:o.stage, params:o.params, formationId:MIG_FORM[o.formationId]||o.formationId, counts:C(o.counts||{}), layoutId:MIG_LAY[o.layoutId]||o.layoutId, podium:o.podium, arcs:o.arcs||[], musicians:o.musicians||[], sizes:o.sizes||{}});
+  const stage = o.stage || {w:18,d:11};
+  const params = Object.assign({r0:2.4,gap:.1,maxSpan:150,front:1.2}, o.params||{});
+  const podium = (o.podium && typeof o.podium.x==="number" && typeof o.podium.y==="number") ? o.podium : {x:r2(stage.w/2), y:r2(stage.d-params.front)};
+  const rawLay = MIG_LAY[o.layoutId]||o.layoutId;
+  const layoutId = LAYOUTS[rawLay] ? rawLay : Object.keys(LAYOUTS)[0];
+  const rc = o.riserCfg && typeof o.riserCfg==="object" ? {mw:clamp(+o.riserCfg.mw||2,.5,4), md:clamp(+o.riserCfg.md||1,.5,4)} : {mw:2,md:1};
+  Object.assign(state,{stage, params, formationId:MIG_FORM[o.formationId]||o.formationId||"", counts:C(o.counts||{}), layoutId, layoutCustom:!!o.layoutCustom, podium, arcs:o.arcs||[], musicians:o.musicians||[], sizes:o.sizes||{}, riserCfg:rc});
   const ids=new Set(state.musicians.map(m=>m.id)); ui.sel=new Set([...ui.sel].filter(id=>ids.has(id)));
   if(ui.activeArc && !arcById(ui.activeArc)) ui.activeArc=null;
+  ui.dirty=false;
 }
 function undo(){ if(hist.i<=0) return; hist.i--; restore(hist.stack[hist.i]); persist(hist.stack[hist.i]); renderAll(); }
 function redo(){ if(hist.i>=hist.stack.length-1) return; hist.i++; restore(hist.stack[hist.i]); persist(hist.stack[hist.i]); renderAll(); }
@@ -3212,19 +3421,46 @@ function validProject(o){ return o && o.stage && typeof o.stage.w==="number" && 
 let downloads=null;
 (async()=>{ try{ if(window.claude && typeof window.claude.use==="function") downloads = await window.claude.use("downloads"); }catch(e){} })();
 async function saveFile(filename, data){
+  const extMatch = filename.match(/(\.[a-z0-9]+)$/i);
+  const ext = extMatch ? extMatch[1].toLowerCase() : "";
+  const mimeMap = {".json":"application/json",".pdf":"application/pdf",".svg":"image/svg+xml",".png":"image/png"};
+  const mime = mimeMap[ext] || "application/octet-stream";
+  const blob = data instanceof Blob ? data : new Blob([data], {type:mime});
   if(downloads){
     try{ await downloads.save({filename,data}); toast(t("toast.saved")); }
     catch(e){ const c=e&&e.code; toast(t(c==="declined" ? "toast.saveCancelled" : c==="rate_limited" ? "toast.savePending" : "toast.saveUnavailable")); }
     return;
   }
+  if(typeof window.showSaveFilePicker==="function"){
+    try{
+      const handle = await window.showSaveFilePicker({
+        suggestedName: filename,
+        types: ext ? [{accept: {[mime]: [ext]}}] : undefined
+      });
+      const w = await handle.createWritable();
+      await w.write(blob);
+      await w.close();
+      toast(t("toast.saved"));
+      return;
+    }catch(e){
+      if(e && e.name==="AbortError"){ toast(t("toast.saveCancelled")); return; }
+    }
+  }
+  let chosen = filename;
   try{
-    const blob = data instanceof Blob ? data : new Blob([data]);
-    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+    const base = ext ? filename.slice(0, -ext.length) : filename;
+    const ans = window.prompt(t("save.prompt"), base);
+    if(ans===null){ toast(t("toast.saveCancelled")); return; }
+    const clean = ans.trim().replace(/[\\/:*?"<>|]+/g, "-");
+    if(clean) chosen = (ext && !clean.toLowerCase().endsWith(ext)) ? clean + ext : clean;
+  }catch(e){}
+  try{
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=chosen; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast(t("toast.download"));
   }catch(e){ toast(t("toast.saveUnavailable")); }
 }
 const EXPORT_FONT = "'Barlow Semi Condensed','Arial Narrow',Arial,'Hiragino Sans','Noto Sans JP','Noto Sans SC','Microsoft YaHei',sans-serif";
-const EXPORT_CSS = `.st-floor{fill:#E3CEA6}.st-plank{stroke:#CFB488}.st-edge{fill:none;stroke:#6F5230;stroke-width:2}.st-front{stroke:#6F5230;stroke-width:5}.st-grid{stroke:rgba(70,45,10,.13);stroke-width:1}.st-grid2{stroke:rgba(70,45,10,.28);stroke-width:1}.st-dim,.st-aud{fill:#5B6677;font-family:${EXPORT_FONT};font-weight:600}.st-dimline{stroke:#5B6677;stroke-width:1;fill:none}.pod-r{fill:#fff;stroke:#1A2130;stroke-width:1.5}.pod-t{fill:#1A2130;font-family:${EXPORT_FONT};font-weight:700}.ink-s{stroke:#1A2130}.ink-f{fill:#1A2130}.lbl{fill:#1A2130;font-family:${EXPORT_FONT};font-weight:700;paint-order:stroke;stroke:#F3E6CC;stroke-linejoin:round}.lbl .n{font-weight:500}.arc-l{fill:none;stroke:#1A2130;stroke-opacity:.42;stroke-width:1.4;stroke-dasharray:6 5}.arc-tag{fill:#1A2130;fill-opacity:.6;font-family:${EXPORT_FONT};font-weight:700}.arc-pill{fill:#fff;fill-opacity:.7;stroke:#1A2130;stroke-opacity:.25;stroke-width:1}.tb-t{font-family:${EXPORT_FONT};fill:#1A2130}.tb-m{font-family:${EXPORT_FONT};fill:#5B6677}.riser{fill:#1A2130;fill-opacity:.04;stroke:#1A2130;stroke-opacity:.6;stroke-width:1.2;stroke-dasharray:5 3}.riser-t{fill:#1A2130;font-family:${EXPORT_FONT};font-weight:600;paint-order:stroke;stroke:#F3E6CC;stroke-linejoin:round}*{vector-effect:non-scaling-stroke}.lbl,.lbl *,.riser-t{vector-effect:none}`;
+const EXPORT_CSS = `.st-floor{fill:#E3CEA6}.st-plank{stroke:#CFB488}.st-edge{fill:none;stroke:#6F5230;stroke-width:2}.st-front{stroke:#6F5230;stroke-width:5}.st-grid{stroke:rgba(70,45,10,.13);stroke-width:1}.st-grid2{stroke:rgba(70,45,10,.28);stroke-width:1}.st-dim,.st-aud{fill:#5B6677;font-family:${EXPORT_FONT};font-weight:600}.st-dimline{stroke:#5B6677;stroke-width:1;fill:none}.pod-r{fill:#fff;stroke:#1A2130;stroke-width:1.5}.pod-t{fill:#1A2130;font-family:${EXPORT_FONT};font-weight:700}.ink-s{stroke:#1A2130}.ink-f{fill:#1A2130}.lbl{fill:#1A2130;font-family:${EXPORT_FONT};font-weight:700;paint-order:stroke;stroke:#F3E6CC;stroke-linejoin:round}.lbl .n{font-weight:500}.arc-l{fill:none;stroke:#1A2130;stroke-opacity:.42;stroke-width:1.4;stroke-dasharray:6 5}.arc-tag{fill:#1A2130;fill-opacity:.6;font-family:${EXPORT_FONT};font-weight:700}.arc-pill{fill:#fff;fill-opacity:.7;stroke:#1A2130;stroke-opacity:.25;stroke-width:1}.tb-t{font-family:${EXPORT_FONT};fill:#1A2130}.tb-m{font-family:${EXPORT_FONT};fill:#5B6677}.riser{fill:#1A2130;fill-opacity:.09;stroke:#1A2130;stroke-opacity:.7;stroke-width:1.6}.riser-t{fill:#1A2130;font-family:${EXPORT_FONT};font-weight:600;paint-order:stroke;stroke:#F3E6CC;stroke-linejoin:round}*{vector-effect:non-scaling-stroke}.lbl,.lbl *,.riser-t{vector-effect:none}`;
 function exportSVG(scalePx){
   analyze();
   const {w:W,d:D}=state.stage, s=scalePx||60, m=1.4;
@@ -3283,15 +3519,47 @@ function fileName(ext){
   const base = curFormName().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"") || "plan";
   return `${t("file.prefix")}-${base}.${ext}`;
 }
-function exportPNG(){
-  const svg = exportSVG(90);
+function buildPDF(jpeg, imgW, imgH){
+  const landscape = imgW >= imgH;
+  const pw = landscape ? 841.89 : 595.28, ph = landscape ? 595.28 : 841.89, margin = 24;
+  const sc = Math.min((pw - 2*margin) / imgW, (ph - 2*margin) / imgH);
+  const dw = imgW * sc, dh = imgH * sc;
+  const x = (pw - dw) / 2, y = (ph - dh) / 2;
+  const enc = s => new TextEncoder().encode(s);
+  const content = `q\n${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+  const parts = [], offs = [0];
+  let offset = 0;
+  const push = u8 => { parts.push(u8); offset += u8.length; };
+  push(enc("%PDF-1.4\n")); push(new Uint8Array([0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+  offs.push(offset); push(enc("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"));
+  offs.push(offset); push(enc("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n"));
+  offs.push(offset); push(enc(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw.toFixed(2)} ${ph.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`));
+  offs.push(offset); push(enc(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`));
+  push(jpeg);
+  push(enc("\nendstream\nendobj\n"));
+  offs.push(offset); push(enc(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`));
+  const xrefOff = offset;
+  let xref = `xref\n0 ${offs.length}\n0000000000 65535 f \n`;
+  for(let i=1;i<offs.length;i++) xref += String(offs[i]).padStart(10,"0") + " 00000 n \n";
+  xref += `trailer\n<< /Size ${offs.length} /Root 1 0 R >>\nstartxref\n${xrefOff}\n%%EOF\n`;
+  push(enc(xref));
+  return new Blob(parts, {type:"application/pdf"});
+}
+function exportPDF(){
+  const svg = exportSVG(130);
   const img = new Image();
   img.onload = ()=>{
     const c=document.createElement("canvas"); c.width=img.width; c.height=img.height;
     const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0);
-    c.toBlob(b=>{ if(b) saveFile(fileName("png"),b); else toast(t("toast.pngFail")); },"image/png");
+    c.toBlob(async b=>{
+      if(!b){ toast(t("toast.pdfFail")); return; }
+      try{
+        const jpeg = new Uint8Array(await b.arrayBuffer());
+        await saveFile(fileName("pdf"), buildPDF(jpeg, c.width, c.height));
+      }catch(e){ toast(t("toast.pdfFail")); }
+    },"image/jpeg",0.94);
   };
-  img.onerror = ()=>toast(t("toast.pngFail2"));
+  img.onerror = ()=>toast(t("toast.pdfFail"));
   img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
 }
 
@@ -3323,7 +3591,13 @@ function renderLeft(){
   leftPane.parentElement.scrollTop = scroll;
 }
 const PENCIL = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13.5 3.5l3 3L7 16H4v-3z"/><path d="M11.5 5.5l3 3"/></svg>`;
+const TRASH = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 5.5h13M8 5.5V4h4v1.5M6 5.5l.8 11h6.4l.8-11M8.5 8.5v5M11.5 8.5v5"/></svg>`;
 function editBtn(type,id,name){ return `<button class="ebtn" data-edit="${type}" data-id="${esc(id)}" title="${esc(t("preset.edit.t",{name}))}" aria-label="${esc(t("preset.edit.t",{name}))}">${PENCIL}</button>`; }
+function delBtn(type,id,name){
+  const on = ui.confirmDel === `${type}:${id}`;
+  const lbl = t(on ? "preset.delConfirm.t" : "preset.del.t", {name});
+  return `<button class="ebtn del${on?" confirm":""}" data-del="${type}" data-id="${esc(id)}" title="${esc(lbl)}" aria-label="${esc(lbl)}">${TRASH}</button>`;
+}
 function resetBtn(type){
   const on = ui.confirmReset===type;
   return `<div class="resetrow"><button class="linkbtn${on?" danger":""}" data-reset="${type}">${esc(t(on?"preset.resetConfirm":"preset.reset"))}</button></div>`;
@@ -3332,7 +3606,9 @@ function tabFormation(){
   let h = `<div class="sec"><h3>${esc(t("form.title"))}</h3><p class="hint">${esc(t("form.hint"))}</p>`;
   for(const [id,F] of Object.entries(FORMATIONS)){
     const name = fName(id,F);
-    h += `<div class="card" role="button" tabindex="0" data-form="${esc(id)}" aria-pressed="${state.formationId===id}"><span class="ct">${esc(name)}<em>${esc(tp("count.musicians", total(F.c)))}</em>${editBtn("form",id,name)}</span><p>${esc(fDesc(id,F))}</p>${F.p?`<p class="uso">${esc(partsSummary(F.p))}</p>`:""}${DEFAULT_FORMATIONS[id]?"":`<span class="badge mine">${esc(t("preset.mine"))}</span>`}</div>`;
+    const L = LAYOUTS[F.lay], S = STAGES.find(x=>x.id===F.stage);
+    const meta = [L ? lName(F.lay,L) : "", S ? `${sName(S)} ${fmt(S.w)}×${fmt(S.d)}` : ""].filter(Boolean).join(" · ");
+    h += `<div class="card" role="button" tabindex="0" data-form="${esc(id)}" aria-pressed="${state.formationId===id}"><span class="ct">${esc(name)}<em>${esc(tp("count.musicians", total(F.c)))}</em>${editBtn("form",id,name)}${delBtn("form",id,name)}</span><p>${esc(fDesc(id,F))}</p>${meta?`<p class="uso">${esc(meta)}</p>`:""}${F.p?`<p class="uso">${esc(partsSummary(F.p))}</p>`:""}${DEFAULT_FORMATIONS[id]?"":`<span class="badge mine">${esc(t("preset.mine"))}</span>`}</div>`;
   }
   if(state.formationId==="custom") h += `<div class="card" aria-pressed="true"><span class="ct">${esc(t("form.custom"))}<em>${esc(tp("count.musicians", total(state.counts)))}</em></span><p>${esc(t("form.custom.d"))}</p></div>`;
   h += `<div class="btnrow"><button class="btn" data-act="newform">${esc(t("form.saveCurrent"))}</button></div>${resetBtn("form")}`;
@@ -3357,9 +3633,10 @@ function tabLayout(){
   let h = `<div class="sec"><h3>${esc(t("lay.title"))}</h3><p class="hint">${esc(t("lay.hint"))}</p>${ui.dirty?`<div class="banner">${esc(t("lay.changed"))}<button class="btn primary" data-act="gen">${esc(t("btn.regenerate"))}</button></div>`:""}`;
   for(const [id,L] of Object.entries(LAYOUTS)){
     const name = lName(id,L), refs = lRefs(id,L);
-    h += `<div class="card" role="button" tabindex="0" data-lay="${esc(id)}" aria-pressed="${getLayoutId()===id}"><span class="ct">${esc(name)}${editBtn("lay",id,name)}</span>${DEFAULT_LAYOUTS[id]?"":`<span class="badge mine">${esc(t("preset.mine"))}</span> `}${rec===id?`<span class="badge">${esc(t("lay.recommended"))}</span>`:""}<p>${esc(lDesc(id,L))}</p>${lUse(id,L)?`<p class="uso"><b>${esc(t("lay.use"))}</b> ${esc(lUse(id,L))}</p>`:""}<details><summary>${esc(t("lay.refs"))}</summary>${refs.length?`<ul>${refs.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="refnote">${esc(t("lay.noRefs"))}</p>`}<p class="refnote">${esc(t("lay.refsNote"))}</p></details></div>`;
+    h += `<div class="card" role="button" tabindex="0" data-lay="${esc(id)}" aria-pressed="${!state.layoutCustom && getLayoutId()===id}"><span class="ct">${esc(name)}${editBtn("lay",id,name)}${delBtn("lay",id,name)}</span>${DEFAULT_LAYOUTS[id]?"":`<span class="badge mine">${esc(t("preset.mine"))}</span> `}${rec===id?`<span class="badge">${esc(t("lay.recommended"))}</span>`:""}<p>${esc(lDesc(id,L))}</p>${lUse(id,L)?`<p class="uso"><b>${esc(t("lay.use"))}</b> ${esc(lUse(id,L))}</p>`:""}${L.kind==="custom"&&L.snap?`<p class="uso">${esc(t("ed.lay.snapNote",{positions:tp("count.positions",L.snap.musicians.length),rows:tp("count.rows",L.snap.arcs.length)}))}</p>`:`<details><summary>${esc(t("lay.refs"))}</summary>${refs.length?`<ul>${refs.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:`<p class="refnote">${esc(t("lay.noRefs"))}</p>`}<p class="refnote">${esc(t("lay.refsNote"))}</p></details>`}</div>`;
   }
-  h += `<div class="btnrow"><button class="btn" data-act="newlay">${esc(t("lay.new"))}</button><button class="btn" data-act="duplay">${esc(t("lay.dup"))}</button></div>${resetBtn("lay")}`;
+  if(state.layoutCustom) h += `<div class="card" aria-pressed="true"><span class="ct">${esc(t("lay.custom"))}</span><p>${esc(t("lay.custom.d"))}</p></div>`;
+  h += `<div class="btnrow">${state.layoutCustom?`<button class="btn" data-act="savelay">${esc(t("lay.saveCurrent"))}</button>`:""}<button class="btn" data-act="newlay">${esc(t("lay.new"))}</button><button class="btn" data-act="duplay">${esc(t("lay.dup"))}</button></div>${resetBtn("lay")}`;
   const P=state.params;
   h += `</div><div class="sec"><h3>${esc(t("gen.title"))}</h3>
     <label class="field">${esc(t("gen.r0"))}<input type="number" step=".1" min=".8" max="6" value="${P.r0}" data-param="r0"></label>
@@ -3377,6 +3654,10 @@ function tabStage(){
     <div class="presets">${STAGES.map(P=>{ const nm=sName(P); return `<span class="pchip${P.w===S.w&&P.d===S.d?" on":""}"><button data-preset="${esc(P.id)}">${esc(nm)} ${fmt(P.w)}×${fmt(P.d)}</button>${editBtn("stage",P.id,nm)}</span>`; }).join("")}</div>
     <div class="btnrow"><button class="btn" data-act="newstage">${esc(t("stage.saveCurrent"))}</button></div>${resetBtn("stage")}
     <p class="hint" style="margin-top:9px">${esc(t("stage.area",{a:fmt(S.w*S.d,1)}))}</p></div>`;
+  const rc = state.riserCfg || {mw:2, md:1};
+  h += `<div class="sec"><h3>${esc(t("riser.title"))}</h3><p class="hint">${esc(t("riser.hint"))}</p>
+    <label class="field">${esc(t("riser.mw"))}<input type="number" step=".1" min=".5" max="4" value="${rc.mw}" data-rcfg="mw"></label>
+    <label class="field">${esc(t("riser.md"))}<input type="number" step=".1" min=".5" max="4" value="${rc.md}" data-rcfg="md"></label></div>`;
   const keys = KEYS.filter(k=>state.counts[k]>0 || countOnStage(k)>0);
   h += `<div class="sec"><h3>${esc(t("size.title"))}<span class="aside">${esc(t("size.aside"))}</span></h3><p class="hint">${esc(t("size.hint"))}</p><table class="sizes"><thead><tr><th>${esc(t("size.inst"))}</th><th>${esc(t("size.w"))}</th><th>${esc(t("size.d"))}</th></tr></thead><tbody>`;
   for(const k of keys){ const I=inst(k); h += `<tr><td>${esc(instName(k))}</td><td><input type="number" step=".05" min=".3" max="5" value="${I.w}" data-size="${k}" data-dim="w"></td><td><input type="number" step=".05" min=".3" max="5" value="${I.d}" data-size="${k}" data-dim="d"></td></tr>`; }
@@ -3437,6 +3718,8 @@ function partsHTML(s){
     h += `<p class="hint">${esc(t("part.sharedWith",{list}))}</p>`;
   } else if(s.length===1) h += `<p class="hint">${esc(t("part.shareHint"))}</p>`;
   h += `<label class="mini">${esc(t("part.riser"))}<input type="number" step="10" min="0" max="200" value="${esc(rv)}" placeholder="–" data-selp="riser"></label>`;
+  const onRiser = s.filter(m=>m.riser>0);
+  if(onRiser.length) h += `<label class="toggle" style="margin-top:6px"><input type="checkbox" data-selp="rst" ${riserStandOn(onRiser)?"checked":""}> ${esc(t("riser.standsOn"))}</label>`;
   return h;
 }
 function arcsHTML(){
@@ -3446,8 +3729,10 @@ function arcsHTML(){
     <p class="hint" style="margin-top:6px">${esc(t(state.arcs.length?"arcs.hint":"arcs.none"))}</p>`;
   state.arcs.forEach((a,i)=>{
     const act = ui.activeArc===a.id, isL = a.shape==="line";
-    const rz = new Set(a.members.map(id=>(state.musicians.find(m=>m.id===id)||{}).riser||0));
-    const riser = `<label class="mini" style="margin-bottom:8px">${esc(t("arcs.riser"))}<input type="number" step="10" min="0" max="200" value="${rz.size===1?[...rz][0]:""}" placeholder="–" data-arcp="riser"></label>`;
+    const arcMs = a.members.map(id=>state.musicians.find(m=>m.id===id)).filter(Boolean);
+    const rz = new Set(arcMs.map(m=>m.riser||0));
+    const arcOnRiser = arcMs.filter(m=>m.riser>0);
+    const riser = `<label class="mini" style="margin-bottom:6px">${esc(t("arcs.riser"))}<input type="number" step="10" min="0" max="200" value="${rz.size===1?[...rz][0]:""}" placeholder="–" data-arcp="riser"></label>` + (arcOnRiser.length ? `<label class="toggle" style="margin:0 0 8px"><input type="checkbox" data-arcp="rst" ${riserStandOn(arcOnRiser)?"checked":""}> ${esc(t("riser.standsOn"))}</label>` : "");
     h += `<div class="arcitem${act?" active":""}" data-arcitem="${a.id}"><header data-arcsel="${a.id}">${esc(arcTag(i))} <small class="shp">${esc(t(isL?"arcs.line":"arcs.arc"))}</small><span>${esc(tp("count.musicians", a.members.length))}</span></header>`;
     if(act) h += `<div class="seg" role="group" aria-label="${esc(t("arcs.shape"))}"><button data-act="toarc" aria-pressed="${!isL}">${esc(t("arcs.toArc"))}</button><button data-act="toline" aria-pressed="${isL}">${esc(t("arcs.toLine"))}</button></div>`;
     if(act && isL) h += `<div class="grid2">
@@ -3501,16 +3786,19 @@ function materials(){
   const chairs = ms.filter(m=>{ const k=inst(m.key).s||"seat"; return k==="seat"||k==="harp"; }).length;
   const own = ms.filter(m=>standOf(m,groups)==="own").length;
   ms.forEach(m=>{
-    if(m.riser>0){ const I=inst(m.key), r=rz[m.riser]||(rz[m.riser]={n:0,a:0}); r.n++; r.a+=I.w*I.d; }
     if(m.np) np[m.key]=(np[m.key]||0)+1;
   });
+  for(const rg of riserGroups()){
+    const R = riserRect(rg.ms), r = rz[rg.h] || (rz[rg.h]={n:0,a:0,mods:0});
+    r.n += rg.ms.length; r.a += R.w * R.d; r.mods += R.mods;
+  }
   return {people:ms.filter(m=>!m.np).length, chairs, stands:own+groups.size, shared:groups.size,
-    risers:Object.keys(rz).map(Number).sort((a,b)=>a-b).map(h=>({h, n:rz[h].n, a:rz[h].a})), np};
+    risers:Object.keys(rz).map(Number).sort((a,b)=>a-b).map(h=>({h, n:rz[h].n, a:rz[h].a, mods:rz[h].mods})), np};
 }
 function matItems(){
   const M = materials(), out = [[t("mat.people"), String(M.people)], [t("mat.chairs"), String(M.chairs)],
     [t("mat.stands"), M.shared ? `${M.stands} (${tp("mat.shared", M.shared)})` : String(M.stands)]];
-  if(M.risers.length) M.risers.forEach(r=>out.push([t("mat.riserH",{h:r.h}), t("mat.riserV",{count:tp("count.positions", r.n), a:fmt(r.a,1)})]));
+  if(M.risers.length) M.risers.forEach(r=>out.push([t("mat.riserH",{h:r.h}), t("mat.riserM",{count:tp("count.positions", r.n), mods:tp("count.modules", r.mods), a:fmt(r.a,1)})]));
   else out.push([t("mat.risers"), t("mat.none")]);
   const np = Object.entries(M.np);
   if(np.length) out.push([t("ana.instOnly"), np.map(([k,n])=>instAbbr(k)+(n>1?` ×${n}`:"")).join(", ")]);
@@ -3572,12 +3860,13 @@ document.querySelector(".tabs").addEventListener("click",e=>{ const b=e.target.c
 /* Regenerating keeps stands, risers and instruments without musician by instrument and number, unless an ensemble brings its own. */
 function doGenerate(parts){
   if(isDrawer(document.querySelector("aside.left"))) closePanes();
+  state.layoutCustom = false;
   generate(parts===undefined ? partsOf(state.musicians) : parts); commit();
   const A=ui.analysis;
   toast(t("toast.generated",{positions:tp("count.positions", state.musicians.length), rows:tp("count.rows", state.arcs.length)}) + (A.ovl.size ? " " + tp("toast.toFix", A.ovl.size) : ""));
 }
 function startEmpty(){
-  state.musicians=[]; state.arcs=[]; state.counts=C({}); state.formationId="";
+  state.musicians=[]; state.arcs=[]; state.counts=C({}); state.formationId=""; state.layoutCustom=false;
   state.podium={x:r2(state.stage.w/2), y:r2(state.stage.d-state.params.front)};
   ui.sel.clear(); ui.activeArc=null; ui.dirty=false;
 }
@@ -3600,10 +3889,22 @@ function setStage(w,d){
 leftPane.addEventListener("click",e=>{
   const ed=e.target.closest("[data-edit]");
   if(ed){ e.stopPropagation(); openEditor(ed.dataset.edit, ed.dataset.id); return; }
+  const dl=e.target.closest("[data-del]");
+  if(dl){ e.stopPropagation(); quickDeletePreset(dl.dataset.del, dl.dataset.id); return; }
   const rs=e.target.closest("[data-reset]");
   if(rs){ resetPresets(rs.dataset.reset); return; }
   const f=e.target.closest("[data-form]");
-  if(f){ const F=FORMATIONS[f.dataset.form]; if(!F) return; state.formationId=f.dataset.form; state.counts={...F.c}; if(LAYOUTS[F.lay]) state.layoutId=F.lay; doGenerate(F.p||[]); return; }
+  if(f){
+    const F=FORMATIONS[f.dataset.form]; if(!F) return;
+    state.formationId=f.dataset.form;
+    state.counts={...F.c};
+    if(LAYOUTS[F.lay]) state.layoutId=F.lay;
+    const S = F.stage && STAGES.find(x=>x.id===F.stage);
+    if(S) state.stage={w:S.w, d:S.d};
+    doGenerate(F.p||[]);
+    if(S) fit();
+    return;
+  }
   if(e.target.closest("summary") || e.target.closest("details")) return;
   const l=e.target.closest("[data-lay]");
   if(l){ state.layoutId=l.dataset.lay; doGenerate(); return; }
@@ -3616,6 +3917,7 @@ leftPane.addEventListener("click",e=>{
     case "gen": doGenerate(); break;
     case "newform": openEditor("form", null); break;
     case "newlay": openEditor("lay", null); break;
+    case "savelay": openEditor("lay", null, "__snap__"); break;
     case "duplay": openEditor("lay", null, getLayoutId()); break;
     case "newstage": openEditor("stage", null); break;
     case "showall": ui.showAll=!ui.showAll; renderLeft(); break;
@@ -3634,6 +3936,11 @@ leftPane.addEventListener("change",e=>{
   if(tg.dataset.param){ const v=+tg.value; if(!isNaN(v)){ state.params[tg.dataset.param]=v; commit(); } return; }
   if(tg.dataset.stage){ setStage(tg.dataset.stage==="w"?tg.value:state.stage.w, tg.dataset.stage==="d"?tg.value:state.stage.d); return; }
   if(tg.dataset.size){ const v=clamp(+tg.value||.5,.3,5); state.sizes[tg.dataset.size]={...(state.sizes[tg.dataset.size]||{}),[tg.dataset.dim]:v}; layoutAllArcs(); commit(); return; }
+  if(tg.dataset.rcfg){
+    const k = tg.dataset.rcfg;
+    state.riserCfg[k] = r2(clamp(+tg.value || (k==="mw"?2:1), .5, 4));
+    commit(); return;
+  }
 });
 rightPane.addEventListener("click",e=>{
   const as=e.target.closest("[data-arcsel]");
@@ -3646,18 +3953,18 @@ rightPane.addEventListener("click",e=>{
     case "selall": ui.sel=new Set(state.musicians.map(m=>m.id)); renderRight(); requestRender(); break;
     case "rotm": rotSel(-15); break; case "rotp": rotSel(15); break; case "face": toggleFace(); break;
     case "disth": distSel("x"); break; case "distv": distSel("y"); break;
-    case "attach": { const a=arcById(ui.activeArc); if(a){ attachToArc(a,selected()); commit(); } break; }
-    case "detach": selected().forEach(detach); layoutAllArcs(); commit(); break;
+    case "attach": { const a=arcById(ui.activeArc); if(a){ attachToArc(a,selected()); state.layoutCustom=true; commit(); } break; }
+    case "detach": selected().forEach(detach); layoutAllArcs(); state.layoutCustom=true; commit(); break;
     case "newarc": newArc(); break;
     case "newline": newLine(); break;
-    case "toline": { const a=arcById(ui.activeArc); if(a){ toLine(a); commit(); toast(t("toast.toLine")); } break; }
-    case "toarc": { const a=arcById(ui.activeArc); if(a){ toArc(a); commit(); toast(t("toast.toArc")); } break; }
+    case "toline": { const a=arcById(ui.activeArc); if(a){ toLine(a); state.layoutCustom=true; commit(); toast(t("toast.toLine")); } break; }
+    case "toarc": { const a=arcById(ui.activeArc); if(a){ toArc(a); state.layoutCustom=true; commit(); toast(t("toast.toArc")); } break; }
     case "dup": dupSel(); break; case "del": delSel(); break;
     case "pl-on": case "pl-off": setPlayer(b.dataset.act==="pl-off"); break;
     case "st-own": case "st-none": case "st-share": setStand(b.dataset.act.slice(3)); break;
     case "arcselm": { const a=arcById(ui.activeArc); if(a){ ui.sel=new Set(a.members); renderRight(); requestRender(); } break; }
     case "arcdel": deleteArc(ui.activeArc); break;
-    case "renum": renumber(); commit(); toast(t("toast.renum")); break;
+    case "renum": renumber(); state.layoutCustom=true; commit(); toast(t("toast.renum")); break;
     case "selovl": ui.sel=new Set(A.ovl); renderRight(); requestRender(); break;
     case "selout": ui.sel=new Set(A.out); renderRight(); requestRender(); break;
   }
@@ -3676,29 +3983,32 @@ rightPane.addEventListener("change",e=>{
     renderTop(); requestRender(); return;
   }
   if(tg.dataset.arcp){
-    const a=arcById(ui.activeArc); if(!a) return; const v=+tg.value; if(isNaN(v)) return;
+    const a=arcById(ui.activeArc); if(!a) return;
     const k=tg.dataset.arcp;
+    if(k==="rst"){ setRiserStand(state.musicians.filter(m=>a.members.includes(m.id)), tg.checked); return; }
+    const v=+tg.value; if(isNaN(v)) return;
     if(k==="riser"){ setRiser(state.musicians.filter(m=>a.members.includes(m.id)), v); return; }
     if(a.shape==="line"){
       if(k==="len") a.len=r2(clamp(v,.6,60));
       if(k==="ang") a.ang=r2(normA(v));
       if(k==="x") a.x=r2(v);
       if(k==="y") a.y=r2(v);
-      layoutArc(a); commit(); return;
+      layoutArc(a); state.layoutCustom=true; commit(); return;
     }
     const mid=(a.a0+a.a1)/2, span=a.a1-a.a0;
     if(k==="r") a.r=r2(clamp(v,.6,40));
     if(k==="span"){ const sp=clamp(v,4,358); a.a0=r2(mid-sp/2); a.a1=r2(mid+sp/2); }
     if(k==="mid"){ a.a0=r2(v-span/2); a.a1=r2(v+span/2); }
     if(k==="off") setFlatten(a,v);
-    layoutArc(a); commit(); return;
+    layoutArc(a); state.layoutCustom=true; commit(); return;
   }
   if(tg.dataset.selp==="riser"){ const v=+tg.value; if(!isNaN(v)) setRiser(selected(), v); return; }
+  if(tg.dataset.selp==="rst"){ setRiserStand(selected(), tg.checked); return; }
   if(tg.dataset.mprop){
     const m=selected()[0]; if(!m) return; const p=tg.dataset.mprop;
     if(p==="key"){ m.key=tg.value; m.num=countOnStage(tg.value); if(m.arc){ const a=arcById(m.arc); if(a) layoutArc(a); } syncCounts(); }
     else { const v=+tg.value; if(isNaN(v)) return; if(p==="rot") setRot(m,v); else { if(p==="x"||p==="y") detach(m); m[p]= p==="num"? Math.max(1,Math.round(v)) : r2(v); } }
-    commit();
+    state.layoutCustom=true; commit();
   }
 });
 
@@ -3714,15 +4024,14 @@ on("bGrid",()=>{ ui.showGrid=!ui.showGrid; renderTop(); requestRender(); });
 on("bSnap",()=>{ ui.snapGrid=!ui.snapGrid; renderTop(); toast(t(ui.snapGrid?"toast.snapOn":"toast.snapOff")); });
 on("bArcs",()=>{ ui.showArcs=!ui.showArcs; renderTop(); renderArcs(); requestRender(); });
 on("bLbl",()=>{ ui.showLabels=!ui.showLabels; renderTop(); requestRender(); });
-on("bSvg",()=>saveFile(fileName("svg"), exportSVG(60)));
-on("bPng",exportPNG);
+on("bPdf",exportPDF);
 on("bSave",()=>saveFile(fileName("json"), JSON.stringify(Object.assign(JSON.parse(snap()), {lib:libData()}))));
 on("bOpen",()=>document.getElementById("fileIn").click());
 document.getElementById("fileIn").addEventListener("change",async e=>{
   const f=e.target.files[0]; e.target.value=""; if(!f) return;
   try{
     const o=JSON.parse(await f.text()); if(!validProject(o)) throw 0;
-    if(o.lib){ mergeLib(o.lib,false); saveLib(); } delete o.lib;
+    if(o.lib){ mergeLib(o.lib,true); saveLib(); } delete o.lib;
     restore(JSON.stringify(o)); ui.sel.clear(); commit(); fit(); toast(t("toast.opened"));
   }catch(err){ toast(t("toast.invalid")); }
 });
@@ -3766,6 +4075,31 @@ window.addEventListener("blur",()=>{ ui.space=false; });
 new ResizeObserver(()=>{ if(!ui.userView) fit(); else requestRender(); }).observe(cv);
 
 /* ============================== PRESET EDITOR ============================== */
+let confirmDelT = null;
+function quickDeletePreset(type, id){
+  if(type!=="form" && type!=="lay") return;
+  const key = `${type}:${id}`;
+  if(ui.confirmDel!==key){
+    ui.confirmDel = key; renderLeft();
+    clearTimeout(confirmDelT);
+    confirmDelT = setTimeout(()=>{ if(ui.confirmDel===key){ ui.confirmDel=null; renderLeft(); } }, 4000);
+    return;
+  }
+  ui.confirmDel = null; clearTimeout(confirmDelT);
+  if(type==="form"){
+    if(Object.keys(FORMATIONS).length<=1){ toast(t("ed.err.lastForm")); renderLeft(); return; }
+    delete FORMATIONS[id];
+    if(state.formationId===id) state.formationId="custom";
+  }
+  if(type==="lay"){
+    if(Object.keys(LAYOUTS).length<=1){ toast(t("ed.err.lastLay")); renderLeft(); return; }
+    delete LAYOUTS[id];
+    const fallback = Object.keys(LAYOUTS)[0];
+    for(const F of Object.values(FORMATIONS)) if(F.lay===id) F.lay = fallback;
+    if(state.layoutId===id){ state.layoutId=fallback; ui.dirty=true; }
+  }
+  saveLib(); renderAll(); toast(t("toast.presetDeleted"));
+}
 function resetPresets(type){
   if(ui.confirmReset!==type){ ui.confirmReset=type; renderLeft(); setTimeout(()=>{ if(ui.confirmReset===type){ ui.confirmReset=null; renderLeft(); } },4000); return; }
   ui.confirmReset=null;
@@ -3780,14 +4114,29 @@ function openEditor(type, id, fromId){
   let data;
   if(type==="form"){
     const F = id && FORMATIONS[id];
-    data = F ? {n:fName(id,F), d:fDesc(id,F), lay:F.lay, c:{...F.c}, p:clone(F.p||[])} : {n:"", d:"", lay:getLayoutId(), c:{...state.counts}, p:partsOf(state.musicians)};
+    const match = curStageMatch();
+    const useSnap = state.layoutCustom && state.musicians.length && (!id || id===state.formationId);
+    if(F){
+      const stId = (F.stage && STAGES.some(x=>x.id===F.stage)) ? F.stage : (match ? match.id : "__custom__");
+      data = {n:fName(id,F), d:fDesc(id,F), lay:useSnap ? "__custom__" : F.lay, stage:stId, stageW:state.stage.w, stageD:state.stage.d, c:{...F.c}, p:clone(F.p||[])};
+    } else {
+      data = {n:"", d:"", lay:useSnap ? "__custom__" : getLayoutId(), stage:match ? match.id : "__custom__", stageW:state.stage.w, stageD:state.stage.d, c:{...state.counts}, p:partsOf(state.musicians)};
+    }
   }
   if(type==="lay"){
-    const sid = fromId || id, L = sid && LAYOUTS[sid];
-    data = L ? {n:lName(sid,L), kind:L.kind, d:lDesc(sid,L), use:lUse(sid,L), refsText:lRefs(sid,L).join("\n"), span:L.span, bands:(L.bands && L.bands.length ? L.bands : [L.order||[]]).map(b=>[...b])}
-             : {n:"", kind:"arc", d:"", use:"", refsText:"", bands:[[],[]]};
-    if(L && (L.kind==="wedge"||L.kind==="single")) data.bands=[[...(L.order||L.bands.flat())]];
-    if(fromId) data.n = t("preset.copyOf",{name:data.n});
+    if(fromId==="__snap__"){
+      data = {n:"", kind:"custom", d:"", use:"", refsText:"", snap:captureLayoutSnap(), bands:[[],[]]};
+    } else {
+      const sid = fromId || id, L = sid && LAYOUTS[sid];
+      if(L && L.kind==="custom"){
+        data = {n:lName(sid,L), kind:"custom", d:lDesc(sid,L), use:lUse(sid,L), refsText:lRefs(sid,L).join("\n"), snap:clone(L.snap), bands:[[],[]]};
+      } else {
+        data = L ? {n:lName(sid,L), kind:L.kind, d:lDesc(sid,L), use:lUse(sid,L), refsText:lRefs(sid,L).join("\n"), span:L.span, bands:(L.bands && L.bands.length ? L.bands : [L.order||[]]).map(b=>[...b])}
+                 : {n:"", kind:"arc", d:"", use:"", refsText:"", bands:[[],[]]};
+        if(L && (L.kind==="wedge"||L.kind==="single")) data.bands=[[...(L.order||L.bands.flat())]];
+      }
+      if(fromId) data.n = t("preset.copyOf",{name:data.n});
+    }
   }
   if(type==="stage"){ const S = id && STAGES.find(x=>x.id===id); data = S ? {n:sName(S), w:S.w, d:S.d} : {n:"", w:state.stage.w, d:state.stage.d}; }
   ui.edit = {type, id, data, chip:null, confirmDel:false, err:""};
@@ -3803,7 +4152,8 @@ function renderEditor(){
     h += `<div class="ed-grid">
       <label class="mini full">${esc(t("ed.name"))}<input class="inp" data-ef="n" value="${esc(D.n)}" placeholder="${esc(t("ed.form.ph"))}"></label>
       <label class="mini full">${esc(t("ed.desc"))}<textarea class="inp" data-ef="d" rows="2">${esc(D.d)}</textarea></label>
-      <label class="mini full">${esc(t("ed.form.lay"))}<select class="inp" data-ef="lay">${Object.entries(LAYOUTS).map(([id,L])=>`<option value="${esc(id)}"${id===D.lay?" selected":""}>${esc(lName(id,L))}</option>`).join("")}</select></label></div>
+      <label class="mini">${esc(t("ed.form.lay"))}<select class="inp" data-ef="lay">${(D.lay==="__custom__" || state.layoutCustom)?`<option value="__custom__"${D.lay==="__custom__"?" selected":""}>${esc(t("ed.form.layCur"))}</option>`:""}${Object.entries(LAYOUTS).map(([id,L])=>`<option value="${esc(id)}"${id===D.lay?" selected":""}>${esc(lName(id,L))}</option>`).join("")}</select></label>
+      <label class="mini">${esc(t("ed.form.stage"))}<select class="inp" data-ef="stage">${D.stage==="__custom__"?`<option value="__custom__" selected>${esc(t("ed.form.stageCur",{w:fmt(D.stageW),d:fmt(D.stageD)}))}</option>`:""}${STAGES.map(S=>`<option value="${esc(S.id)}"${S.id===D.stage?" selected":""}>${esc(sName(S))} (${fmt(S.w)}×${fmt(S.d)})</option>`).join("")}</select></label></div>
       <div class="ed-sec"><h4>${esc(t("form.instr"))} <span>${esc(tp("count.musicians", total(D.c)))}</span><button class="btn" data-ea="fromstage">${esc(t("ed.form.fromStage"))}</button><button class="btn" data-ea="zero">${esc(t("ed.form.zero"))}</button></h4><div class="ed-counts">`;
     for(const f of Object.keys(FAM)){
       const keys = KEYS.filter(k=>INST[k].f===f);
@@ -3814,6 +4164,14 @@ function renderEditor(){
       <p>${esc(partsSummary(D.p) || t("ed.form.partsNone"))}</p><p class="hint">${esc(t("ed.form.partsHint"))}</p></div>`;
   }
   if(E.type==="lay"){
+    if(D.kind==="custom"){
+      h += `<div class="ed-grid">
+        <label class="mini full">${esc(t("ed.name"))}<input class="inp" data-ef="n" value="${esc(D.n)}" placeholder="${esc(t("ed.lay.ph"))}"></label>
+        <label class="mini full">${esc(t("ed.desc"))}<textarea class="inp" data-ef="d" rows="3">${esc(D.d)}</textarea></label>
+        <label class="mini full">${esc(t("ed.lay.use"))}<input class="inp" data-ef="use" value="${esc(D.use)}"></label></div>
+        <div class="ed-sec"><h4>${esc(t("lay.custom"))}${state.musicians.length?`<button class="btn" data-ea="snapstage">${esc(t("ed.lay.snapUpdate"))}</button>`:""}</h4>
+        <p>${esc(t("ed.lay.snapNote",{positions:tp("count.positions",(D.snap&&D.snap.musicians||[]).length),rows:tp("count.rows",(D.snap&&D.snap.arcs||[]).length)}))}</p></div>`;
+    } else {
     const one = D.kind==="wedge"||D.kind==="single";
     h += `<div class="ed-grid">
       <label class="mini full">${esc(t("ed.name"))}<input class="inp" data-ef="n" value="${esc(D.n)}" placeholder="${esc(t("ed.lay.ph"))}"></label>
@@ -3843,6 +4201,7 @@ function renderEditor(){
     });
     if(!one) h += `<button class="btn" data-ea="addband">${esc(t("ed.addBand"))}</button>`;
     h += `</div>`;
+    }
   }
   if(E.type==="stage"){
     h += `<div class="ed-grid">
@@ -3867,20 +4226,60 @@ function edCommit(asNew){
   if(!String(D.n||"").trim()){ E.err=t("ed.err.name"); renderEditor(); return; }
   const id = (!E.id || asNew) ? "u"+uid() : E.id;
   const builtin = !asNew && E.id;
+  let stateChanged = false, stageToSet = null;
   if(E.type==="form"){
-    const F = normFormation({n:D.n, d:D.d, lay:D.lay, c:D.c, p:D.p}, id);
+    let lay = LAYOUTS[D.lay] ? D.lay : getLayoutId();
+    let savedCustomLay = false;
+    if(D.lay==="__custom__"){
+      const existingCustomId = (builtin && FORMATIONS[id] && LAYOUTS[FORMATIONS[id].lay] && LAYOUTS[FORMATIONS[id].lay].kind==="custom") ? FORMATIONS[id].lay : null;
+      const layId = existingCustomId || ("u"+uid());
+      LAYOUTS[layId] = normLayout({n:String(D.n).trim(), kind:"custom", d:D.d||"", snap:captureLayoutSnap()}, layId);
+      lay = layId;
+      savedCustomLay = true;
+    }
+    let stage = STAGES.some(x=>x.id===D.stage) ? D.stage : curStageId();
+    if(D.stage==="__custom__"){
+      const ex = STAGES.find(x=>x.w===D.stageW && x.d===D.stageD);
+      if(ex) stage = ex.id;
+      else {
+        const ns = normStage({id:"u"+uid(), n:String(D.n).trim(), w:D.stageW, d:D.stageD});
+        STAGES.push(ns);
+        stage = ns.id;
+      }
+    }
+    const F = normFormation({n:D.n, d:D.d, lay, stage, c:D.c, p:D.p}, id);
     if(!total(F.c)){ E.err=t("ed.err.empty"); renderEditor(); return; }
     /* keep built-in texts translatable when they were not changed */
     if(builtin && DEFAULT_FORMATIONS[id]){ if(F.n===t(`form.${id}.n`)) delete F.n; if(F.d===t(`form.${id}.d`)) delete F.d; }
     FORMATIONS[id]=F;
-    if(id===state.formationId){ state.counts={...F.c}; ui.dirty=true; }
+    const S = STAGES.find(x=>x.id===F.stage);
+    if(id===state.formationId){
+      state.counts={...F.c};
+      if(LAYOUTS[F.lay]) state.layoutId=F.lay;
+      if(savedCustomLay) state.layoutCustom=false;
+      if(S && (S.w!==state.stage.w || S.d!==state.stage.d)) stageToSet=S;
+      if(!savedCustomLay) ui.dirty=true;
+      stateChanged=true;
+    } else if((!E.id || asNew) && state.musicians.length){
+      state.formationId=id;
+      if(LAYOUTS[F.lay]) state.layoutId=F.lay;
+      if(savedCustomLay) state.layoutCustom=false;
+      if(S && (S.w!==state.stage.w || S.d!==state.stage.d)) stageToSet=S;
+      stateChanged=true;
+    }
   }
   if(E.type==="lay"){
     const refs = String(D.refsText||"").split("\n").map(x=>x.trim()).filter(Boolean);
-    const L = normLayout({n:D.n, kind:D.kind, d:D.d, use:D.use, refs, span:D.span, bands:D.bands}, id);
-    L.bands = L.bands.filter(b=>b.length);
-    if(!L.bands.length){ E.err=t("ed.err.noInst"); renderEditor(); return; }
-    if(L.order) L.bands=[L.order];
+    let L;
+    if(D.kind==="custom"){
+      L = normLayout({n:D.n, kind:"custom", d:D.d, use:D.use, refs, snap:D.snap}, id);
+      if(!L){ E.err=t("ed.err.noInst"); renderEditor(); return; }
+    } else {
+      L = normLayout({n:D.n, kind:D.kind, d:D.d, use:D.use, refs, span:D.span, bands:D.bands}, id);
+      L.bands = L.bands.filter(b=>b.length);
+      if(!L.bands.length){ E.err=t("ed.err.noInst"); renderEditor(); return; }
+      if(L.order) L.bands=[L.order];
+    }
     if(builtin && DEFAULT_LAYOUTS[id]){
       if(L.n===t(`lay.${id}.n`)) delete L.n;
       if(L.d===t(`lay.${id}.d`)) delete L.d;
@@ -3888,7 +4287,8 @@ function edCommit(asNew){
       if(JSON.stringify(L.refs)===JSON.stringify(t(`lay.${id}.refs`))) delete L.refs;
     }
     LAYOUTS[id]=L;
-    if(id===getLayoutId()) ui.dirty=true;
+    if(D.kind==="custom" && (!E.id || asNew)){ state.layoutId=id; state.layoutCustom=false; stateChanged=true; }
+    else if(id===getLayoutId() && !state.layoutCustom) ui.dirty=true;
   }
   if(E.type==="stage"){
     const S = normStage({n:D.n, w:D.w, d:D.d, id});
@@ -3896,7 +4296,10 @@ function edCommit(asNew){
     const i=STAGES.findIndex(x=>x.id===id);
     if(i>=0) STAGES[i]=S; else STAGES.push(S);
   }
-  saveLib(); closeEditor(); renderAll();
+  saveLib(); closeEditor();
+  if(stageToSet) setStage(stageToSet.w, stageToSet.d);
+  else if(stateChanged) commit();
+  else renderAll();
   toast(t(E.id && !asNew ? "toast.presetUpdated" : "toast.presetCreated"));
 }
 function edDelete(){
@@ -3904,8 +4307,19 @@ function edDelete(){
   if(!E.confirmDel){ E.confirmDel=true; renderEditor(); return; }
   const lastErr = key => { E.err=t(key); E.confirmDel=false; renderEditor(); };
   if(E.type==="form"){ if(Object.keys(FORMATIONS).length<=1) return lastErr("ed.err.lastForm"); delete FORMATIONS[E.id]; if(state.formationId===E.id) state.formationId="custom"; }
-  if(E.type==="lay"){ if(Object.keys(LAYOUTS).length<=1) return lastErr("ed.err.lastLay"); delete LAYOUTS[E.id]; if(state.layoutId===E.id){ state.layoutId=Object.keys(LAYOUTS)[0]; ui.dirty=true; } }
-  if(E.type==="stage"){ if(STAGES.length<=1) return lastErr("ed.err.lastStage"); STAGES=STAGES.filter(x=>x.id!==E.id); }
+  if(E.type==="lay"){
+    if(Object.keys(LAYOUTS).length<=1) return lastErr("ed.err.lastLay");
+    delete LAYOUTS[E.id];
+    const fallback = Object.keys(LAYOUTS)[0];
+    for(const F of Object.values(FORMATIONS)) if(F.lay===E.id) F.lay = fallback;
+    if(state.layoutId===E.id){ state.layoutId=fallback; ui.dirty=true; }
+  }
+  if(E.type==="stage"){
+    if(STAGES.length<=1) return lastErr("ed.err.lastStage");
+    STAGES=STAGES.filter(x=>x.id!==E.id);
+    const fallback = STAGES[0].id;
+    for(const F of Object.values(FORMATIONS)) if(F.stage===E.id) F.stage = fallback;
+  }
   saveLib(); closeEditor(); renderAll(); toast(t("toast.presetDeleted"));
 }
 function moveChip(b,j,nb,nj){
@@ -3928,7 +4342,11 @@ edBox.addEventListener("input",e=>{
   }
   if(tg.dataset.ec) E.data.c[tg.dataset.ec]=clamp(Math.round(+tg.value||0),0,40);
 });
-edBox.addEventListener("change",e=>{ if(e.target.dataset.ec) renderEditor(); });
+edBox.addEventListener("change",e=>{
+  const tg=e.target, E=ui.edit; if(!E) return;
+  if(tg.dataset.ef && tg.tagName==="SELECT"){ E.data[tg.dataset.ef]=tg.value; E.err=""; }
+  if(tg.dataset.ec) renderEditor();
+});
 edBox.addEventListener("click",e=>{
   const E=ui.edit; if(!E) return; const D=E.data;
   const ch=e.target.closest("[data-chip]");
@@ -3944,13 +4362,14 @@ edBox.addEventListener("click",e=>{
     case "saveas": edCommit(true); return;
     case "del": edDelete(); return;
     case "orig": {
-      if(E.type==="form"){ const F=DEFAULT_FORMATIONS[E.id]; E.data={n:t(`form.${E.id}.n`), d:t(`form.${E.id}.d`), lay:F.lay, c:{...F.c}, p:[]}; }
+      if(E.type==="form"){ const F=DEFAULT_FORMATIONS[E.id]; E.data={n:t(`form.${E.id}.n`), d:t(`form.${E.id}.d`), lay:F.lay, stage:F.stage||curStageId(), c:{...F.c}, p:[]}; }
       if(E.type==="lay"){ const L=DEFAULT_LAYOUTS[E.id]; E.data={n:t(`lay.${E.id}.n`), kind:L.kind, d:t(`lay.${E.id}.d`), use:t(`lay.${E.id}.use`), refsText:(t(`lay.${E.id}.refs`)||[]).join("\n"), span:L.span, bands:(L.bands||[L.order]).map(x=>[...x])}; }
       if(E.type==="stage"){ const S=DEFAULT_STAGES.find(x=>x.id===E.id); E.data={n:t("stage."+E.id), w:S.w, d:S.d}; }
       E.chip=null; break; }
     case "fromstage": D.c={...state.counts}; break;
     case "partsstage": D.p=partsOf(state.musicians); break;
     case "partsclear": D.p=[]; break;
+    case "snapstage": D.snap=captureLayoutSnap(); break;
     case "zero": Object.keys(D.c).forEach(k=>D.c[k]=0); break;
     case "stagecur": D.w=state.stage.w; D.d=state.stage.d; break;
     case "addband": D.bands.push([]); break;

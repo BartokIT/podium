@@ -642,7 +642,7 @@ async function openProject(id){
   const txt = await api(`files/${encodeURIComponent(id)}?alt=media`, {raw:true});
   let o; try{ o = JSON.parse(txt); }catch(e){ throw {code:"invalid"}; }
   if(!validProject(o)) throw {code:"invalid"};
-  if(o.lib){ mergeLib(o.lib, false); saveLib(); }
+  if(o.lib){ mergeLib(o.lib, true); saveLib(); }
   delete o.lib;
   D.opening = true;
   try{ restore(JSON.stringify(o)); ui.sel.clear(); commit(); fit(); }
@@ -678,7 +678,7 @@ async function loadPresets(){
   try{ o = JSON.parse(await api(`files/${encodeURIComponent(ex.id)}?alt=media`, {raw:true})); }
   catch(e){ if(e.code) throw e; throw {code:"invalid"}; }
   if(!o || !o.lib) throw {code:"invalid"};
-  mergeLib(o.lib, false); saveLib(); renderAll();
+  mergeLib(o.lib, true); saveLib(); renderAll();
 }
 
 /* ---------- errors ---------- */
