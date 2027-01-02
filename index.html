@@ -56,10 +56,37 @@ button{ cursor:pointer; }
 :root{ --lw:clamp(290px, 19vw, 380px); --rw:clamp(270px, 17vw, 340px); }
 .app{ height:100%; display:grid; grid-template-columns: var(--lw) minmax(0,1fr) var(--rw); grid-template-rows: auto minmax(0,1fr); grid-template-areas:"top top top" "left main right"; }
 .topbar{ grid-area:top; display:flex; align-items:center; gap:14px; padding:8px 14px; background:var(--panel); border-bottom:1px solid var(--line); min-height:54px; flex-wrap:nowrap; min-width:0; }
-.brand{ display:flex; align-items:center; gap:10px; margin-right:6px; }
+.brand{ display:flex; align-items:center; gap:10px; margin-right:0; }
 .brand svg{ flex:none; }
 .brand b{ font-family:var(--cond); font-size:19px; font-weight:700; letter-spacing:.01em; }
 .brand small{ display:block; color:var(--muted); font-size:12px; margin-top:-2px; }
+.brand-menu{ position:relative; flex:none; }
+.brand-btn{ border:1px solid transparent; background:transparent; border-radius:8px; padding:4px 8px 4px 4px; text-align:left; transition:background .12s, border-color .12s; }
+.brand-btn:hover, .brand-btn[aria-expanded="true"]{ background:var(--panel2); border-color:var(--line); }
+.brand-btn .chev{ color:var(--muted); margin-left:2px; transition:transform .15s; }
+.brand-btn[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+.menu-pop{
+  position:absolute; top:calc(100% + 6px); left:0; z-index:45; min-width:250px;
+  background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  box-shadow:0 12px 32px rgba(0,0,0,.15); padding:6px; display:none;
+}
+.menu-pop.on{ display:block; }
+.mm-sec{ padding:4px 0; border-bottom:1px solid var(--line); }
+.mm-sec:last-child{ border-bottom:0; padding-bottom:0; }
+.mm-sec:first-child{ padding-top:0; }
+.mm-lbl{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:4px 10px 3px; }
+.mm-item{
+  width:100%; display:flex; align-items:center; gap:9px; padding:7px 10px; border:0; border-radius:7px;
+  background:transparent; color:var(--ink); font-size:13.5px; text-align:left; cursor:pointer;
+}
+.mm-item:hover{ background:var(--panel2); }
+.mm-item[hidden], .mm-sec[hidden]{ display:none; }
+.mm-item svg{ width:17px; height:17px; flex:none; color:var(--muted); }
+.mm-item .mm-sub{ margin-left:auto; font-size:11.5px; color:var(--muted); }
+.mm-lang{ cursor:default; }
+.mm-lang select{ flex:1; border:1px solid var(--line); border-radius:6px; background:var(--panel2); padding:3px 6px; font-size:13px; cursor:pointer; }
+.org-slot{ position:relative; flex:none; display:flex; align-items:center; }
+.acct-slot{ flex:none; display:flex; align-items:center; margin-left:4px; }
 .summary{ font-size:13px; color:var(--muted); display:flex; gap:6px; flex-wrap:nowrap; min-width:0; overflow:hidden; flex:0 1000 auto; }
 .summary span{ background:var(--panel2); border:1px solid var(--line); border-radius:4px; padding:2px 8px; color:var(--ink); white-space:nowrap; }
 .tools{ margin-left:auto; display:flex; gap:4px; flex-wrap:nowrap; align-items:center; overflow-x:auto; min-width:0; scrollbar-width:none; }
@@ -135,6 +162,7 @@ main.stage{ grid-area:main; }
 .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; }
 .mini{ display:flex; flex-direction:column; gap:2px; font-size:12px; color:var(--muted); }
 .mini input{ height:28px; border:1px solid var(--line); border-radius:6px; background:var(--panel); padding:0 7px; color:var(--ink); font-variant-numeric:tabular-nums; width:100%; }
+[hidden]{ display:none !important; }
 .btn{ height:32px; padding:0 12px; border:1px solid var(--line); border-radius:6px; background:var(--panel2); font-weight:600; font-size:13px; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
 .btn:hover{ border-color:var(--muted); }
 .btn.primary{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
@@ -377,10 +405,33 @@ kbd{ font-family:var(--ui); font-size:12px; border:1px solid var(--line); border
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="brand">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="var(--floor)" stroke="var(--edge)"/><path d="M6 25 A11 11 0 0 1 28 25" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M10.5 25 A6.5 6.5 0 0 1 23.5 25" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="14.5" y="26" width="5" height="4" rx="1" fill="var(--ink)"/></svg>
-      <div><b data-i18n="app.name"></b><small data-i18n="app.tagline"></small></div>
+    <div class="brand-menu" id="brandMenu">
+      <button class="brand brand-btn" id="bMainMenu" type="button" aria-haspopup="menu" aria-expanded="false">
+        <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="var(--floor)" stroke="var(--edge)"/><path d="M6 25 A11 11 0 0 1 28 25" fill="none" stroke="var(--edge)" stroke-width="2"/><path d="M10.5 25 A6.5 6.5 0 0 1 23.5 25" fill="none" stroke="var(--edge)" stroke-width="2"/><rect x="14.5" y="26" width="5" height="4" rx="1" fill="var(--ink)"/></svg>
+        <div><b data-i18n="app.name"></b><small data-i18n="app.tagline"></small></div>
+        <svg class="chev" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+      </button>
+      <div class="menu-pop" id="mainMenu" role="menu">
+        <div class="mm-sec" id="mmServerSlot" hidden></div>
+        <div class="mm-sec">
+          <div class="mm-lbl" data-i18n="mm.file">File</div>
+          <button class="mm-item" id="bOpen" role="menuitem" data-i18n-title="tb.open.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h5l2 2h7v9H3z"/></svg><span data-i18n="tb.open"></span><span class="mm-sub">JSON</span></button>
+          <button class="mm-item" id="bSave" role="menuitem" data-i18n-title="tb.save.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h10l3 3v11H4z"/><path d="M7 3v5h6V3M7 17v-5h7v5"/></svg><span data-i18n="tb.save"></span><span class="mm-sub">JSON</span></button>
+          <button class="mm-item" id="bPdf" role="menuitem" data-i18n-title="tb.pdf.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2.5h7l3.5 3.5V17.5h-10.5z"/><path d="M12 2.5V6h3.5M7.5 10.5h5M7.5 13.5h3.5"/></svg><span data-i18n="tb.pdf.t"></span><span class="mm-sub">PDF</span></button>
+        </div>
+        <div class="mm-sec" id="mmCloudSlot">
+          <div class="mm-lbl" data-i18n="mm.cloud">Cloud</div>
+        </div>
+        <div class="mm-sec">
+          <div class="mm-lbl" data-i18n="mm.app">App</div>
+          <label class="mm-item mm-lang" data-i18n-title="tb.lang.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5S12.2 15.4 10 17.5M10 2.5C7.8 4.6 6.8 7.1 6.8 10s1 5.4 3.2 7.5"/></svg><select id="langSel" data-i18n-aria="tb.lang.t"></select></label>
+          <button class="mm-item" id="bInstall" role="menuitem" data-i18n-title="tb.install.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M10 6v6m-2.5-2.5L10 12l2.5-2.5M8.5 15.5h3"/></svg><span data-i18n="tb.install"></span></button>
+          <button class="mm-item" id="bHelp" role="menuitem" data-i18n-title="tb.help.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.6v.5M10 14.6v.1"/></svg><span data-i18n="tb.help.t"></span></button>
+        </div>
+      </div>
     </div>
+    <div class="org-slot" id="orgSlot"></div>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
     <div class="ptoggles">
       <button class="tb" id="bLeftPane" data-i18n-title="pane.left.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="1.6" fill="var(--panel)"/><circle cx="13" cy="10" r="1.6" fill="var(--panel)"/><circle cx="8" cy="15" r="1.6" fill="var(--panel)"/></svg><span class="tl" data-i18n="pane.left"></span></button>
       <button class="tb" id="bRightPane" data-i18n-title="pane.right.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M12 3v14"/></svg><span class="tl" data-i18n="pane.right"></span><i class="pbadge" id="selBadge"></i></button>
@@ -399,15 +450,8 @@ kbd{ font-family:var(--ui); font-size:12px; border:1px solid var(--line); border
       <button class="tb sec2" id="bSnap" data-i18n-title="tb.snap.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v7a5 5 0 0 0 10 0V3M5 6h3M12 6h3"/></svg><span class="tl opt" data-i18n="tb.snap"></span></button>
       <button class="tb sec2" id="bArcs" data-i18n-title="tb.arcs.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16a8 8 0 0 1 16 0M6 16a4 4 0 0 1 8 0"/></svg><span class="tl opt" data-i18n="tb.arcs"></span></button>
       <button class="tb sec2" id="bLbl" data-i18n-title="tb.labels.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h12M10 5v11M7 16h6"/></svg><span class="tl opt" data-i18n="tb.labels"></span></button>
-      <span class="tsep sec2"></span>
-      <button class="tb sec2" id="bPdf" data-i18n-title="tb.pdf.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2.5h7l3.5 3.5V17.5h-10.5z"/><path d="M12 2.5V6h3.5M7.5 10.5h5M7.5 13.5h3.5"/></svg><span class="tl">PDF</span></button>
-      <button class="tb sec2" id="bSave" data-i18n-title="tb.save.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h10l3 3v11H4z"/><path d="M7 3v5h6V3M7 17v-5h7v5"/></svg><span class="tl opt" data-i18n="tb.save"></span></button>
-      <button class="tb sec2" id="bOpen" data-i18n-title="tb.open.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h5l2 2h7v9H3z"/></svg><span class="tl opt" data-i18n="tb.open"></span></button>
-      <button class="tb sec2" id="bInstall" data-i18n-title="tb.install.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M10 6v6m-2.5-2.5L10 12l2.5-2.5M8.5 15.5h3"/></svg><span class="tl opt" data-i18n="tb.install"></span></button>
-      <input type="file" id="fileIn" accept=".json,application/json" hidden>
-      <label class="langw sec2" data-i18n-title="tb.lang.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5S12.2 15.4 10 17.5M10 2.5C7.8 4.6 6.8 7.1 6.8 10s1 5.4 3.2 7.5"/></svg><select id="langSel" data-i18n-aria="tb.lang.t"></select></label>
-      <button class="tb sec2" id="bHelp" data-i18n-title="tb.help.t"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.6v.5M10 14.6v.1"/></svg></button>
     </div>
+    <div class="acct-slot" id="acctSlot"></div>
   </header>
 
   <aside class="left" data-i18n-aria="aside.settings">
@@ -3935,6 +3979,17 @@ function setMore(on){ toolsEl.classList.toggle("more-open", on); moreBtn.setAttr
 moreBtn.addEventListener("click", ()=>setMore(!toolsEl.classList.contains("more-open")));
 document.addEventListener("pointerdown", e=>{ if(toolsEl.classList.contains("more-open") && !e.target.closest(".tools")) setMore(false); });
 window.matchMedia("(max-width:599px)").addEventListener("change", ()=>setMore(false));
+
+const mainMenuBtn = document.getElementById("bMainMenu"), mainMenuEl = document.getElementById("mainMenu");
+function setMainMenu(on){
+  mainMenuEl.classList.toggle("on", on);
+  mainMenuBtn.setAttribute("aria-expanded", on?"true":"false");
+}
+window.closeMainMenu = ()=> setMainMenu(false);
+mainMenuBtn.addEventListener("click", ()=>setMainMenu(!mainMenuEl.classList.contains("on")));
+mainMenuEl.addEventListener("click", e=>{ if(e.target.closest("button.mm-item")) setMainMenu(false); });
+document.addEventListener("pointerdown", e=>{ if(mainMenuEl.classList.contains("on") && !e.target.closest("#brandMenu")) setMainMenu(false); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && mainMenuEl.classList.contains("on")) setMainMenu(false); });
 document.getElementById("bLeftPane").addEventListener("click", ()=>togglePane("left"));
 document.getElementById("bRightPane").addEventListener("click", ()=>togglePane("right"));
 document.getElementById("scrim").addEventListener("click", closePanes);
@@ -4542,7 +4597,7 @@ document.getElementById("bInstall").onclick = doInstall;
 instHelp.addEventListener("click", e=>{ if(e.target===instHelp) instHelp.classList.remove("on"); });
 
 /* ============================== LANGUAGE ============================== */
-const APP_VERSION = "v1.1.1";
+const APP_VERSION = "v1.1.2";
 const HELP_ROWS = ["click","shift","ctrl","marquee","drag","alt","arrows","qe","o","handle","all","dup","del","undo","wheel","space","arc","keys"];
 const langHooks = [];
 function applyStatic(){
@@ -4568,6 +4623,11 @@ document.getElementById("langSel").addEventListener("change", e=>setLang(e.targe
 
 /* ============================== START ============================== */
 (function init(){
+  const MM_I18N = {
+    en: { "mm.file": "Project & Export", "mm.cloud": "Cloud", "mm.app": "Application" },
+    it: { "mm.file": "Progetto ed Esportazione", "mm.cloud": "Cloud", "mm.app": "Applicazione" },
+  };
+  Object.keys(I18N).forEach(l => Object.assign(I18N[l], MM_I18N[l] || MM_I18N.en));
   applyStatic();
   loadLib();
   try{

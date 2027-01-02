@@ -1,6 +1,6 @@
 // Stage Plan service worker: makes the app installable and usable offline.
-const CACHE = "stageplan-v1";
-const CORE = ["./", "./index.html", "./config.js", "./drive.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
+const CACHE = "stageplan-v4";
+const CORE = ["./", "./index.html", "./config.js", "./drive.js", "./cloud.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => {
@@ -14,6 +14,15 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const same = url.origin === self.location.origin;
+  // Backend auth, API, admin dashboard, health and dynamic config: never cached.
+  if (same && (
+    url.pathname.startsWith("/api/") ||
+    url.pathname.startsWith("/auth/") ||
+    url.pathname.startsWith("/admin") ||
+    url.pathname === "/login" ||
+    url.pathname === "/health" ||
+    url.pathname === "/config.js"
+  )) return;
   // Google sign-in and Drive: always from the network, never cached.
   if (!same && !FONT_HOSTS.includes(url.hostname)) return;
   // App files: network first (latest version), cached copy as fallback.

@@ -1,0 +1,12 @@
+node_modules
+.git
+.github
+.env
+data
+*.db
+*.db-wal
+*.db-shm
+docs
+README.md
+README.it.md
+.DS_Store

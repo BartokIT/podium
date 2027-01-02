@@ -22,7 +22,7 @@ en:{
 "drv.force":"Overwrite with this version","drv.openRemote":"Open the Drive version",
 "drv.linked":"Linked to the file “{name}”.","drv.savedAt":"Saved at {time}.","drv.dirty":"There are unsaved changes.","drv.clean":"Nothing to save.",
 "drv.notYet":"This project is not on Drive yet.",
-"drv.fileName":"File name","drv.save":"Save to Drive","drv.saveAs":"Save as new file","drv.unlink":"Unlink",
+"drv.fileName":"File name","drv.save":"Save","drv.saveAs":"Save as…","drv.unlink":"Unlink",
 "drv.auto":"Save to Drive automatically after every change",
 "drv.list":"Projects on Drive","drv.refresh":"Refresh","drv.loading":"Loading the list…",
 "drv.empty":"No projects saved in the “{folder}” folder.",
@@ -66,7 +66,7 @@ it:{
 "drv.force":"Sovrascrivi con questa versione","drv.openRemote":"Apri la versione di Drive",
 "drv.linked":"Collegato al file “{name}”.","drv.savedAt":"Salvato alle {time}.","drv.dirty":"Ci sono modifiche non ancora salvate.","drv.clean":"Nessuna modifica da salvare.",
 "drv.notYet":"Questo progetto non è ancora su Drive.",
-"drv.fileName":"Nome del file","drv.save":"Salva su Drive","drv.saveAs":"Salva come nuovo file","drv.unlink":"Scollega",
+"drv.fileName":"Nome del file","drv.save":"Salva","drv.saveAs":"Salva con nome…","drv.unlink":"Scollega",
 "drv.auto":"Salvataggio automatico su Drive a ogni modifica",
 "drv.list":"Progetti su Drive","drv.refresh":"Aggiorna","drv.loading":"Caricamento dell’elenco…",
 "drv.empty":"Nessun progetto salvato nella cartella “{folder}”.",
@@ -419,10 +419,16 @@ css.textContent = `
 document.head.appendChild(css);
 
 const btn = document.createElement("button");
-btn.className = "tb sec2"; btn.id = "bDrive";
+const cloudSlot = document.getElementById("mmCloudSlot");
+btn.className = cloudSlot ? "mm-item" : "tb sec2";
+btn.id = "bDrive";
+if(cloudSlot) btn.setAttribute("role","menuitem");
 btn.innerHTML = `<span class="dr-ico">${CLOUD}<i class="dr-dot" id="drDot"></i></span><span class="tl" id="drBtnLabel"></span>`;
-const helpBtn = document.getElementById("bHelp");
-helpBtn.parentNode.insertBefore(btn, helpBtn);
+if(cloudSlot) cloudSlot.appendChild(btn);
+else {
+  const helpBtn = document.getElementById("bHelp");
+  helpBtn.parentNode.insertBefore(btn, helpBtn);
+}
 
 const modal = document.createElement("div");
 modal.className = "modal"; modal.id = "driveModal";
@@ -487,8 +493,9 @@ function connectedHTML(){
   }
   if(L) h += `<p class="hint">${esc(t("drv.linked",{name:L.name}))} ${L.at?esc(t("drv.savedAt",{time:fmtTime(L.at)})):""} ${esc(t(dirty()?"drv.dirty":"drv.clean"))}</p>`;
   else h += `<p class="hint">${esc(t("drv.notYet"))}</p>`;
-  h += `<label class="mini">${esc(t("drv.fileName"))}<input class="inp" id="drName" value="${esc(L?L.name:defaultName())}" maxlength="100"></label>
-    <div class="btnrow"><button class="btn primary" data-d="save">${esc(t("drv.save"))}</button>${L?`<button class="btn" data-d="saveas">${esc(t("drv.saveAs"))}</button><button class="btn" data-d="unlink">${esc(t("drv.unlink"))}</button>`:""}</div>`;
+  const curName = D.draftName!=null ? D.draftName : (L?L.name:defaultName());
+  h += `<label class="mini">${esc(t("drv.fileName"))}<input class="inp" id="drName" value="${esc(curName)}" maxlength="100"></label>
+    <div class="btnrow">${L?`<button class="btn primary" data-d="save">${esc(t("drv.save"))}</button><button class="btn" data-d="saveas">${esc(t("drv.saveAs"))}</button><button class="btn" data-d="unlink">${esc(t("drv.unlink"))}</button>`:`<button class="btn primary" data-d="saveas">${esc(t("drv.saveAs"))}</button>`}</div>`;
   if(L) h += `<label class="toggle" style="margin-top:8px"><input type="checkbox" data-d="auto" ${D.auto?"checked":""}> ${esc(t("drv.auto"))}</label>`;
   h += `</div><div class="dr-sec"><h3>${esc(t("drv.list"))}<button class="linkbtn" data-d="refresh">${esc(t("drv.refresh"))}</button></h3>`;
   if(D.files===null) h += `<p class="hint">${esc(t("drv.loading"))}</p>`;
@@ -634,6 +641,7 @@ async function saveProject(opts={}){
     f = await api("files?uploadType=multipart&fields=id,name,modifiedTime", {method:"POST", upload:true, body:mp.body, headers:mp.headers});
   }
   setLink({id:f.id, name:stripExt(f.name), modified:f.modifiedTime, at:Date.now()});
+  D.draftName = null;
   D.lastSnap = s; D.conflict = null;
   setStatus("ok", "drv.st.saved", {time:fmtTime(Date.now())});
 }
@@ -648,6 +656,7 @@ async function openProject(id){
   try{ restore(JSON.stringify(o)); ui.sel.clear(); commit(); fit(); }
   finally{ D.opening = false; }
   setLink({id:meta.id, name:stripExt(meta.name), modified:meta.modifiedTime, at:Date.now()});
+  D.draftName = null;
   D.lastSnap = snap(); D.conflict = null;
   setStatus("ok", "drv.st.opened");
 }
@@ -733,7 +742,7 @@ window.commit = function(){
 
 /* ---------- events ---------- */
 function open(){
-  modal.classList.add("on"); setMsg("",""); D.confirmDel = null;
+  modal.classList.add("on"); setMsg("",""); D.confirmDel = null; D.draftName = null;
   render();
   if(clientId()) loadGIS().catch(()=>{});
   if(tokenOK()){ if(!D.user) afterLogin().catch(handleErr); else refreshList().catch(handleErr); }
@@ -743,6 +752,9 @@ function close(){ modal.classList.remove("on"); }
 btn.addEventListener("click", open);
 modal.addEventListener("click", e=>{ if(e.target===modal) close(); });
 modal.addEventListener("keydown", e=>{ if(e.key==="Escape") close(); e.stopPropagation(); });
+box.addEventListener("input", e=>{
+  if(e.target && e.target.id==="drName") D.draftName = e.target.value;
+});
 box.addEventListener("change", e=>{
   const tg = e.target;
   if(tg.dataset.d==="auto"){ D.auto = tg.checked; ls.set("auto", tg.checked ? "1" : "0"); if(D.auto) scheduleAuto(300); }
@@ -765,13 +777,22 @@ box.addEventListener("click", e=>{
       ls.set("cid", v); D.tc = null; setMsg("ok","drv.ok.cid"); render(); loadGIS().catch(()=>{});
       break; }
     case "resetcid": ls.set("cid", null); D.tc = null; D.tok = null; render(); break;
-    case "save": run("drv.busy.save", ()=>saveProject({name:nameInput()}).then(refreshList), "drv.ok.saved"); break;
+    case "save": {
+      const nm = nameInput();
+      run("drv.busy.save", ()=>saveProject({name:nm}).then(refreshList), "drv.ok.saved"); break; }
     case "saveas": {
-      const nm = nameInput(), name = D.link && nm===D.link.name ? nm + t("drv.copySuffix") : nm;
-      run("drv.busy.save", ()=>saveProject({name, asNew:true}).then(refreshList), "drv.ok.savedNew"); break; }
-    case "force": run("drv.busy.save", ()=>saveProject({name:nameInput(), force:true}).then(refreshList), "drv.ok.forced"); break;
+      let nm = nameInput();
+      if(D.link && nm===D.link.name){
+        const ans = window.prompt(t("drv.fileName"), nm + t("drv.copySuffix"));
+        if(ans===null) break;
+        nm = cleanName(ans) || (nm + t("drv.copySuffix"));
+      }
+      run("drv.busy.save", ()=>saveProject({name:nm, asNew:true}).then(refreshList), "drv.ok.savedNew"); break; }
+    case "force": {
+      const nm = nameInput();
+      run("drv.busy.save", ()=>saveProject({name:nm, force:true}).then(refreshList), "drv.ok.forced"); break; }
     case "openlinked": if(D.link) run("drv.busy.open", ()=>openProject(D.link.id).then(refreshList), "drv.ok.openedRemote"); break;
-    case "unlink": setLink(null); D.lastSnap = null; D.conflict = null; setStatus("off",""); setMsg("ok","drv.ok.unlinked"); render(); break;
+    case "unlink": setLink(null); D.draftName = null; D.lastSnap = null; D.conflict = null; setStatus("off",""); setMsg("ok","drv.ok.unlinked"); render(); break;
     case "refresh": run("drv.busy.refresh", refreshList); break;
     case "open":
       if(D.link && dirty() && D.link.id!==id && !b.dataset.sure){

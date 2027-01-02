@@ -3,3 +3,8 @@ Thumbs.db
 *.swp
 node_modules/
 _site/
+.env
+data/
+*.db
+*.db-wal
+*.db-shm

@@ -35,7 +35,9 @@ jobs:
           SRC=$(dirname "$INDEX"); echo "App folder: $SRC"
           SITE="$RUNNER_TEMP/site"; mkdir -p "$SITE"
           cp -r "$SRC"/. "$SITE"/
-          rm -rf "$SITE/.git" "$SITE/.github"
+          rm -rf "$SITE/.git" "$SITE/.github" "$SITE/server" "$SITE/data" "$SITE/node_modules" \
+            "$SITE/Dockerfile" "$SITE/.dockerignore" "$SITE/docker-compose.yml" "$SITE/Caddyfile" \
+            "$SITE/.env" "$SITE/.env.example" "$SITE/package.json" "$SITE/package-lock.json"
           touch "$SITE/.nojekyll"
           # New cache version on every deploy, so installed apps get the update.
           if [ -f "$SITE/sw.js" ]; then sed -i "s/stageplan-v[0-9A-Za-z-]*/stageplan-${GITHUB_SHA::7}/" "$SITE/sw.js"; fi
